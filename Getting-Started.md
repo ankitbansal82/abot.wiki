@@ -1,5 +1,3 @@
-# Getting Started
-
 This guide covers setting up and running Abot.
 
 You'll learn:
