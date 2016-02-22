@@ -91,9 +91,9 @@ For every message Abot receives, Abot processes, routes, and responds to the mes
 
 Abot sends the response through the same channel the user chose, so if the user sends Abot a text, Abot will respond in text automatically. Thus, every message goes from User -> Abot -> Package -> Abot -> User.
 
->**What are packages?** Packages are tiny executable servers written in Go. When Abot boots, it starts every package listed in your `packages.json` file. Abot provides all the tools you need to quickly and easily write these packages through its shared library, which we'll learn about below.
-
 ## Your first package
+
+Packages are tiny executable servers written in Go. When Abot boots, it starts every package listed in your `packages.json` file. Abot provides all the tools you need to quickly and easily write these packages through its shared library, which we'll learn about below.
 
 Let's build a "Hello World" package, which will introduce you to the package API. First, let's create our package directory:
 
