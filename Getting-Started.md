@@ -64,6 +64,14 @@ In the next 40 minutes, you'll learn how to customize these commands, integrate 
 
 ## Understanding how Abot works
 
+Abot's core consists of three parts:
+
+1. An API that accepts natural language inputs.
+1. A state machine that tracks grammar and context across inputs, enabling the chaining of commands.
+1. A router that selects the appropriate packages to send the input based on the current command and past context.
+
+It combines those three parts with tools and libraries designed to make programming a digital assistant as quick and fun as possible.
+
 For every message Abot receives, Abot processes, routes, and responds to the message. Actually deciding what to say is the role of packages. Let's take a look at an example:
 
 **1\. User sends a message via the console, SMS, email, etc.:**
@@ -81,11 +89,9 @@ For every message Abot receives, Abot processes, routes, and responds to the mes
 
 **5\. Abot sends the response to the user.**
 
-Abot sends the response through the same channel the user chose, so if the user sends Abot a text, Abot will respond in text automatically.
+Abot sends the response through the same channel the user chose, so if the user sends Abot a text, Abot will respond in text automatically. Thus, every message goes from User -> Abot -> Package -> Abot -> User.
 
-Thus, every message goes from User -> Abot -> Package -> Abot -> User.
-
-**What are packages?** Packages are tiny executable servers written in Go. When Abot boots, it starts every package listed in your `packages.json` file. Abot provides all the tools you need to quickly and easily write these packages through its shared library, which we'll learn about in a bit.
+>**What are packages?** Packages are tiny executable servers written in Go. When Abot boots, it starts every package listed in your `packages.json` file. Abot provides all the tools you need to quickly and easily write these packages through its shared library, which we'll learn about below.
 
 ## Your first package
 
