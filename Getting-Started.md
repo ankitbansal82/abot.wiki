@@ -44,6 +44,8 @@ $ abot -s
 
 to start your server. The `-s` flag stands for "server", and it will run by default on port 4200, though that can be set through the PORT environment variable.
 
+## Communicating with Abot
+
 To communicate with Abot locally, talk to her using `abotc`, the Abot console. In another terminal (ensure `abot -s` is still running), type:
 
 ```
