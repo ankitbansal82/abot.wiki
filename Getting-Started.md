@@ -148,6 +148,7 @@ In order to communicate with Abot over SMS, Twilio has to be able to reach Abot,
 For this guide we'll deploy to Heroku to keep things simple, but Go and Abot make it easy to deploy on any web server. To learn about deploying a Go project on Heroku, first familiarize yourself with this tutorial from Heroku: [Getting Started with Go on Heroku](https://devcenter.heroku.com/articles/getting-started-with-go). Once you have a grasp of what we're doing, open a terminal and run:
 
 ```
+$ echo 'web: abot -s' > Procfile
 $ heroku create
 $ heroku config:set TWILIO_ACCOUNT_SID=REPLACE \
 TWILIO_AUTH_TOKEN=REPLACE \
