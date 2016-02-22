@@ -1,6 +1,6 @@
 Abot provides a simple HTTP interface to send messages. There's built-in support for SMS, but it's easy to add support for other communication methods as well. In this guide, we'll focus on adding support for SMS text messaging.
 
-## Adding SMS Messaging to Abot
+## Integrating with Twilio
 
 We'll use Twilio to provide SMS services in this guide. First create a [Twilio](https://www.twilio.com/) account, then find and take note of your Twilio-provided phone number and both your account SID and auth token. Be sure to add the following the following to either your `~/.bash_profile` or `~/.bashrc` file:
 
