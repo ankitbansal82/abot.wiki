@@ -7,9 +7,10 @@ If you can't find a relevant package on [itsabot.org/packages](https://www.itsab
 ## Package basics
 
 Packages consist of the following three parts:
-**1. Package setup:** Allows for communication between the package and Abot.
-**1. Vocab handler:** Triggers functions when specific Commands and Objects are used, like "checkout" or "see cart"
-**1. State machine:** Run the user through a multi-step process, like adding items to a cart, collecting credit card details, and purchasing the items
+
+1. **Package setup:** Allows for communication between the package and Abot.
+1. **Vocab handler:** Triggers functions when specific Commands and Objects are used, like "checkout" or "see cart"
+1. **State machine:** Run the user through a multi-step process, like adding items to a cart, collecting credit card details, and purchasing the items
 
 All packages have a setup section, and most packages will have both vocab handlers and a state machine.
 
