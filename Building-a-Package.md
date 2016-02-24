@@ -16,7 +16,7 @@ All packages have a setup section, and most packages will have both vocab handle
 
 ## Package setup
 
-Packages are individual processes that run completely independently of Abot. This design allows your packages to run on any server, or, with some minor modifications, to host packages that can be used by multiple Abots.
+Packages are individual processes that run completely independently of Abot. This design allows your packages to run on any server, or, with some minor modifications, enables you to host packages that can be used by multiple Abots.
 
 Packages communicate with Abot using RPC, which is an alternative to HTTP. We chose RPC because it:
 * Allows for faster (and therefore more scalable) communication between Abot and its packages, since RPC has lower overhead than HTTP.
