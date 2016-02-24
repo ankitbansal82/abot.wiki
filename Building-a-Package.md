@@ -23,6 +23,61 @@ Packages communicate with Abot using RPC, which is an alternative to HTTP. We ch
 * Enforces that packages use Go since we use a Go-specific encoding called gob. When all packages are written in the same language, using and building upon shared packages is easier.
 * Ensures packages all look similar to one another. It should be easy for someone who's written several packages to look at another developer's package and instantly understand what's going on. Here the lack of flexibility in an RPC API is an advantage.
 
+Packages all share the basic structure below. Wherever you see **{{Package}}** you should substitute your own package name in camel-case with the first letter in uppercase. In the case of {{package}} (with a lowercase 'p'), substitute your package name in camel-case with the first letter lowercase.
+
+```go
+package main
+
+// The rest of the import statements can be added automatically, but we want
+// this specific logging package to override Go's default.
+import log "github.com/Sirupsen/logrus"
+
+type {{Package}} string
+
+var p *pkg.Pkg
+var l *log.Entry
+
+const pkgName string = {{package}}
+
+func main() {
+    // Enable communication with Abot's core
+    var coreaddr string
+    flag.StringVar(&coreaddr, "coreaddr", "",
+        "Port used to communicate with Abot.")
+    flag.Parse()
+
+    // Ensure logs have the same format across all packages
+    log.SetLevel(log.DebugLevel)
+    l = log.WithFields(log.Fields{"pkg": pkgName})
+
+    // Randomize the seed in case we generate randomized answers
+    // (e.g. "hey" vs "hello")
+    rand.Seed(time.Now().UnixNano())
+
+    // Notify Abot that the package has booted and is listening for
+    // incoming user messages
+    {{package}} := new({{Package}})
+    if err := p.Register({{package}}); err != nil {
+        l.Fatalln("registering", err)
+    }
+}
+
+// Abot calls Run the first time a user interacts with a package
+func (t *{{Package}}) Run(in *dt.Msg, resp *string) error {
+    return t.FollowUp(in, resp)
+}
+
+// Abot calls FollowUp every subsequent time a user interacts with the
+// package as long as the messages hit this package consecutively. As
+// soon as Abot sends a message for this user to a different package,
+// this package's Run function will be called the next it's triggered.
+// This Run/FollowUp design allows us to reset a package's state when a
+// user changes conversations.
+func (t *{{Package}}) FollowUp(in *dt.Msg, resp *string) error {
+    return nil
+}
+```
+
 ## Vocab handler
 
 ## State machine
