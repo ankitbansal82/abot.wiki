@@ -137,6 +137,9 @@ func (t *{{Package}}) FollowUp(in *dt.Msg, resp *string) error {
     return nil
 }
 
+// This function will run whenever a user says "find stocks" or "find ETFs".
+// In this case we expect a ticker symbol, e.g. "GOOG" or "AAPL", but the
+// below implementation could easily be extended to remove that requirement.
 func kwFindStocks(in *dt.Msg, _ int) (resp string) {
     // Perform some lookup. We'll leave the implementation of this
     // as an exercise to reader.
@@ -157,6 +160,8 @@ func kwFindStocks(in *dt.Msg, _ int) (resp string) {
     return s.Name + " is trading at " + s.Price
 }
 
+// This function will run whenever a user says "show stocks" or "show portfolio".
+// Real packages should use more comprehensive triggers that contain more words.
 func kwShowPortfolio(in dt.Msg, _ int) string {
     // Look up stocks here, again left as exercise to the reader
     s := stock.GetPortfolioForUser(in.User)
