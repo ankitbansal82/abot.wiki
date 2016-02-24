@@ -183,3 +183,9 @@ func kwShowPortfolio(in dt.Msg, _ int) string {
 ### Branching conversations
 
 ### Jumping to specific states
+
+## Package design
+
+### Naming your package
+
+### Handling errors
