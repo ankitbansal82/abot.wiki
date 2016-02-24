@@ -96,6 +96,8 @@ func (t *{{Package}}) FollowUp(in *dt.Msg, resp *string) error {
 }
 ```
 
+Currently packages must be open-source and available on Github to be pulled in by the package manager from your packages.json file. We intend to support additional hosting services as well as local packages and closed-source package binaries, but that's still on our roadmap. If you'd like to see that support added soon, we encourage you to contribute!
+
 ## Vocab handler
 
 The vocab handler allows you to respond to specific Commands and Objects in user messages, so they're useful when you want to immediately perform some function as a response to a user's message. Vocab handlers alone allow you to replicate a great deal of a digital assistant's functionality, like Siri.
@@ -172,11 +174,101 @@ func kwShowPortfolio(in dt.Msg, _ int) string {
 
 ## State machine
 
+Packages use state machines to run users through some step-by-step process from beginning to end. For example, we might use a state machine to allow for buying stocks, where the states would be (simplified):
+
+1. Ask the user which stock they'd like to purchase
+1. Confirm how many shares they'd like to buy and at what price
+1. Confirm you have the user's bank account or debit card on file.
+1. Make the purchase, charging the card on file and notifying the user.
+
+Doing this with a simple `switch` statement would be fine, but as packages and the states they control grow, a switch statement becomes unwieldy quickly. The state machine API described below is designed after our first-hand experience trying other solutions. We've built the easiest state machine we were able to for this specific problem domain.
+
 ### Setting up a state machine
 
-### Setting and retrieving memories
+Setting up a state machine involves adding several lines of code. It's important to note that a state machine and vocab handlers can exist side-by-side (and often do) within a package, but for brevity we will show a package that's been set up with an added state machine but no keyword handler.
+
+```go
+var db *sqlx.DB
+
+func main() {
+    ...
+    rand.Seed(time.Now().UnixNano())
+
+    var err error
+    db, err = pkg.ConnectDB()
+    if err != nil {
+        l.Fatalln(err)
+    }
+    ...
+}
+
+func (t *{{Package}}) Run(in *dt.Msg, resp *string) error {
+    sm := bootStateMachine(in)
+    sm.Reset(in)
+    return t.FollowUp(in, resp)
+}
+
+func (t *{{Package}}) FollowUp(in *dt.Msg, resp *string) error {
+    sm := bootStateMachine(in)
+    *resp = sm.Next(in)
+    return nil
+}
+
+func bootStateMachine(in *dt.Msg) *dt.StateMachine {
+    sm.NewStateMachine(pkgName)
+    sm.SetDBConn(db)
+    sm.SetLogger(l)
+    sm.LoadState(in)
+
+    // This can be used to clear out any additional memories from Abot
+    // between runs.
+    sm.SetOnReset(func(in *dt.Msg) {
+        sm.SetMemory(in, "stock_selection", "")
+        sm.SetMemory(in, "share_count", "")
+        sm.SetMemory(in, "per_share_price", "")
+    })
+    sm.SetStates(
+        []dt.State{
+            {
+                // OnEntry is only run once when the state is first entered.
+                OnEntry: func(in *dt.Msg) (resp string) {
+                    return "Which stock would you like to purchase"
+                },
+                // OnInput runs every time the user messages this Abot until
+                // Complete returns true.
+                OnInput: func(in *dt.Msg) {
+                    var s *stock.Stock
+                    for _, obj := range in.StructuredInput.Objects {
+                        if len(obj) > 5 {
+                            continue
+                        }
+                        s = stock.Get(obj)
+                        if s != nil {
+                            sm.SetMemory(in, "stock_selection", s)
+                        }
+                    }
+                },
+                Complete: func(in *dt.Msg) (complete bool, reasonForFailure string) {
+                    if (sm.HasMemory(in, "stock_selection")) {
+                        return true, ""
+                    }
+                    return false, "I couldn't find a stock matching your description. Could you give me the ticker symbol?"
+                },
+            },
+            ...
+        },
+    )
+    return sm
+}
+```
+
+### Saving and retrieving memories
+
+You saw a new API above called dt.Memory. This is a core component of Abot's library because it enables Abot to recall past transactions and selections within and across packages. It's a global key-value store, and it's shared across all packages for each user. Therefore if one package sets a `shipping_address` for a particular user, another package can just confirm that the `shipping_address` is still valid.
 
 ## Advanced state machine features
+
+### Skipping by memory
 
 ### Tasks
 
