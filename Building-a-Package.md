@@ -54,10 +54,28 @@ func main() {
     // (e.g. "hey" vs "hello")
     rand.Seed(time.Now().UnixNano())
 
+    // Abot should route messages to this package that contain any
+    // combination of the below words. The stems of the words below
+    // are used, so you don't need to include duplicates (e.g. there's
+    // no need to include both "stock" and "stocks"). Everything will
+    // be lowercased as well, so there's no difference between "ETF"
+    // and "etf".
+    trigger := &nlp.StructuredInput{
+        Commands: []string{"find", "show"},
+        Objects: []string{"stocks", "portfolio", "etf"},
+    }
+
+    // Create the package setting its name, address, and trigger
+    var err error
+    p, err = pkg.NewPackage(pkgName, coreaddr, trigger)
+    if err != nil {
+        l.Fatalln("building", err)
+    }
+
     // Notify Abot that the package has booted and is listening for
     // incoming user messages
     {{package}} := new({{Package}})
-    if err := p.Register({{package}}); err != nil {
+    if err = p.Register({{package}}); err != nil {
         l.Fatalln("registering", err)
     }
 }
@@ -80,7 +98,78 @@ func (t *{{Package}}) FollowUp(in *dt.Msg, resp *string) error {
 
 ## Vocab handler
 
+The vocab handler allows you to respond to specific Commands and Objects in user messages, so they're useful when you want to immediately perform some function as a response to a user's message. Vocab handlers alone allow you to replicate a great deal of a digital assistant's functionality, like Siri.
+
+For example, let's have Abot check stocks for us. Given the triggers set above, Abot will call this package when a user says, "show me my portfolio" or "buy an ETF", but not "buy", "portfolio", or "show" by themselves. For a trigger to occur, it always requires a combination of Commands and Objects.
+
+With that in mind, let's add a few vocab handlers to our package. We'll use the same package setup as before, showing only the lines that changed and the lines immediately before them to provide some context as to where these new lines go.
+
+```go
+func main() {
+    ...
+    p, err = pkg.NewPackage(...)
+    if err != nil {
+        l.Fatalln("building", err)
+    }
+
+    // Add vocab handlers to the package
+    p.Vocab = dt.NewVocab(
+        dt.VocabHandler{
+            Fn: kwFindStocks,
+            Trigger: &nlp.StructuredInput{
+                Commands: []string{"find"},
+                Objects: []string{"stocks", "etf"},
+            },
+        },
+        dt.VocabHandler{
+            Fn: kwShowPortfolio,
+            Trigger: &nlp.StructuredInput{
+                Commands: []string{"show"},
+                Objects: []string{"stocks", "portfolio"},
+            },
+        },
+    )
+    ...
+}
+
+func (t *{{Package}}) FollowUp(in *dt.Msg, resp *string) error {
+    *resp = p.Vocab.HandleKeywords(in)
+    return nil
+}
+
+func kwFindStocks(in *dt.Msg, _ int) (resp string) {
+    // Perform some lookup. We'll leave the implementation of this
+    // as an exercise to reader.
+    var s *stock.Stock
+    for _, obj := range in.StructuredInput.Objects {
+        // Ticker symbols can be at most 5 letters long
+        if len(obj) > 5 {
+            continue
+        }
+        s = stock.Get(obj)
+    }
+    // In the case of no stock found, return an error message.
+    // If you return an empty string, Abot will respond to the
+    // user with confusion, like "I'm not sure what you mean."
+    if s == nil {
+        return "I couldn't find any stocks like that."
+    }
+    return s.Name + " is trading at " + s.Price
+}
+
+func kwShowPortfolio(in dt.Msg, _ int) string {
+    // Look up stocks here, again left as exercise to the reader
+    s := stock.GetPortfolioForUser(in.User)
+    return fmt.Sprintf("Your portfolio is doing %s, having moved %.2f today",
+        s.Status, s.Movement)
+}
+```
+
 ## State machine
+
+### Setting up a state machine
+
+### Setting and retrieving memories
 
 ## Advanced state machine features
 
