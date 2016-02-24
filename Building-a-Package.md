@@ -23,7 +23,7 @@ Packages communicate with Abot using RPC, which is an alternative to HTTP. We ch
 * Enforces that packages use Go since we use a Go-specific encoding called gob. When all packages are written in the same language, using and building upon shared packages is easier.
 * Ensures packages all look similar to one another. It should be easy for someone who's written several packages to look at another developer's package and instantly understand what's going on. Here the lack of flexibility in an RPC API is an advantage.
 
-Packages all share the basic structure below. Wherever you see **{{Package}}** you should substitute your own package name in camel-case with the first letter in uppercase. In the case of {{package}} (with a lowercase 'p'), substitute your package name in camel-case with the first letter lowercase.
+Packages all share the basic structure below. Wherever you see **{{Package}}** you should substitute your own package name in camel-case with the first letter in uppercase. In the case of **{{package}}** (with a lowercase 'p'), substitute your package name in camel-case with the first letter lowercase.
 
 ```go
 package main
