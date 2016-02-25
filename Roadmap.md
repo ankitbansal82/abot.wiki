@@ -1,6 +1,6 @@
 ## v0.1
 
-1. ~~Split abot into smaller pieces: break off anything outside core into packages.~~
+1. ~~Split abot into smaller pieces: break off anything outside core into packages~~
 1. Migrate logging to `shared/logger`
 1. Improve inline (godoc) documentation
 1. Complete introductory developer guides
@@ -10,21 +10,22 @@
 1. Improve initial setup for developers (devops)
 1. Implement security throughout with HMAC, CSRF, etc.
 1. Build output logs of all actions performed within the training interface to be consumed by a neural network
-1. Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed.
+1. Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
 1. Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
 
 ## v0.2
 
 1. Write several "core" Abot packages covering common use cases: weather, stocks, restaurant recommendations
 1. Support additional communication methods: email, web
-1. Write core package for lightweight performance monitoring with notifications.
+1. Write core package for lightweight performance monitoring with notifications
 1. Design and implement a user-preferences
 1. Enable non-users to message Abot with onboarding only forced after 
 1. Distribute and share training efforts of the Abot community with opt-in centralized training
-1. Support packages hosted off github.
+1. Support packages hosted off github
 
 ## v1.0
 
-1. Offer simple deployment and hosting options for Abots with pre-configured defaults.
+1. Offer simple deployment and hosting options for Abots with pre-configured defaults
 1. Support pre-compiled, binary (closed-source) packages
 1. Build an online storefront at itsabot.org that allows charging for closed-source package use
+1. Build additional interfaces to make it easy to perform common tasks across multiple services using an API similar to Go's SQL drivers. Services could include ordering a car, having a courier make a delivery, etc.
