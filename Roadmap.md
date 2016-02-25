@@ -1,6 +1,6 @@
 ## v0.1
 
-1. Split abot into smaller pieces: break off anything outside core into packages.
+1. ~~Split abot into smaller pieces: break off anything outside core into packages.~~
 1. Migrate logging to `shared/logger`
 1. Improve inline (godoc) documentation
 1. Complete introductory developer guides
