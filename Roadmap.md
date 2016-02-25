@@ -23,6 +23,10 @@
 1. Distribute and share training efforts of the Abot community with opt-in centralized training
 1. Support packages hosted off github
 
+## v0.3
+
+1. Explore ways to make package development possible without editing code directly (visual editor, flow charts)
+
 ## v1.0
 
 1. Offer simple deployment and hosting options for Abots with pre-configured defaults
