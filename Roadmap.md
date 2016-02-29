@@ -35,6 +35,7 @@
 
 1. Explore ways to make package development possible without editing code directly (visual editor, flow charts)
 1. Design and implement a user-preferences system enabling permanent global memory and learning over time across plugins
+1. Cryptographically sign and verify packages are from their original author (similar to Google Play Store).
 
 ## v1.0
 
