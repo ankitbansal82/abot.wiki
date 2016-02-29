@@ -12,6 +12,7 @@
 1. Improve initial setup for developers (devops)
 1. Implement security throughout with HMAC, CSRF, etc.
 1. Break out training interface into a separate package.
+1. Ensure metagolinter passes without any warnings.
 
 ## v0.2
 
