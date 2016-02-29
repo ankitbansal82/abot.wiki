@@ -13,6 +13,7 @@
 1. Improve initial setup for developers (devops)
 1. Implement security throughout with HMAC, CSRF, etc.
 1. Break out training interface into a separate plugin.
+1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
 1. Build working admin interface similar to CPanel enabling plugins to offer admin tools (e.g. deep learning training tools, analytics, inventory monitoring, CRMs).
 1. Ensure metagolinter passes without any warnings.
 1. Ensure one simple package works from beginning to end along its "happy path."
@@ -24,7 +25,6 @@
 1. Enforce code standards, successful compilation for plugins indexed on itsabot.org
 1. Support additional communication methods: email, web
 1. Write plugins for lightweight performance monitoring, usage analytics, and error tracking with notifications
-1. Enable non-users to message Abot with onboarding only forced after 
 1. Distribute and share training efforts of the Abot community with opt-in centralized training
 1. Support packages hosted off github
 1. Build output logs of all actions performed within the training interface to be consumed by a neural network
