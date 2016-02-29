@@ -11,12 +11,15 @@
 1. Fix itsabot.org to work in Safari
 1. Improve initial setup for developers (devops)
 1. Implement security throughout with HMAC, CSRF, etc.
-1. Break out training interface into a separate package.
+1. Break out training interface into a separate plugin.
 1. Ensure metagolinter passes without any warnings.
+1. Ensure one simple package works from beginning to end along its "happy path."
 
 ## v0.2
 
 1. Write several "core" Abot packages covering common use cases: weather, stocks, restaurant recommendations
+1. Design automated plugin install and removal processes.
+1. Enforce code standards, successful compilation for plugins indexed on itsabot.org.
 1. Support additional communication methods: email, web
 1. Write core package for lightweight performance monitoring with notifications
 1. Design and implement a user-preferences
