@@ -23,7 +23,7 @@
 1. Design automated plugin install and removal processes similar to but more effective than Wordpress
 1. Enforce code standards, successful compilation for plugins indexed on itsabot.org
 1. Support additional communication methods: email, web
-1. Write a plugin for lightweight performance monitoring and analytics with notifications
+1. Write plugins for lightweight performance monitoring, usage analytics, and error tracking with notifications
 1. Enable non-users to message Abot with onboarding only forced after 
 1. Distribute and share training efforts of the Abot community with opt-in centralized training
 1. Support packages hosted off github
