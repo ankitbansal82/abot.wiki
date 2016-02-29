@@ -5,7 +5,7 @@
 1. ~~Move abotp, abotc into abot executable.~~
 1. ~~Split hard dependencies on external tools (e.g. Stripe, Twilio, SendGrid) into interfaces with optional package-based implementations (see golang's `pkg/database/sql` and the driver interface)~~
 1. ~~Make Heroku buildpack to automatically deploy Abots.~~
-1. Rename packages to plugins across abot and itsabot.org repos to prevent confusion with Go's concept of a package.
+1. Rename packages to plugins across abot and itsabot.org repos to prevent confusion with Go's concept of a package
 1. Improve inline (godoc) documentation
 1. Complete introductory developer guides
 1. Fix training interface UI
@@ -13,17 +13,17 @@
 1. Improve initial setup for developers (devops)
 1. Implement security throughout with HMAC, CSRF, etc.
 1. Break out training interface into a separate plugin.
+1. Build working admin interface similar to CPanel enabling plugins to offer admin tools (e.g. deep learning training tools, analytics, inventory monitoring, CRMs).
 1. Ensure metagolinter passes without any warnings.
 1. Ensure one simple package works from beginning to end along its "happy path."
 
 ## v0.2
 
 1. Write several "core" Abot packages covering common use cases: weather, stocks, restaurant recommendations
-1. Design automated plugin install and removal processes.
-1. Enforce code standards, successful compilation for plugins indexed on itsabot.org.
+1. Design automated plugin install and removal processes similar to but more effective than Wordpress
+1. Enforce code standards, successful compilation for plugins indexed on itsabot.org
 1. Support additional communication methods: email, web
-1. Write core package for lightweight performance monitoring with notifications
-1. Design and implement a user-preferences
+1. Write a plugin for lightweight performance monitoring and analytics with notifications
 1. Enable non-users to message Abot with onboarding only forced after 
 1. Distribute and share training efforts of the Abot community with opt-in centralized training
 1. Support packages hosted off github
@@ -34,10 +34,12 @@
 ## v0.3
 
 1. Explore ways to make package development possible without editing code directly (visual editor, flow charts)
+1. Design and implement a user-preferences system enabling permanent global memory and learning over time across plugins
 
 ## v1.0
 
 1. Offer simple deployment and hosting options for Abots with pre-configured defaults
+1. Provide automatic upgrades and package installs through hosting solution with generated tests
 1. Support pre-compiled, binary (closed-source) packages
-1. Build an online storefront at itsabot.org that allows charging for closed-source package use
+1. Build an online storefront at itsabot.org that allows charging for closed-source packages on a monthly basis (similar to Heroku)
 1. Build additional interfaces to make it easy to perform common tasks across multiple services using an API similar to Go's SQL drivers. Services could include ordering a car, having a courier make a delivery, etc.
