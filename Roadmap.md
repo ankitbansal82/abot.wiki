@@ -14,7 +14,7 @@
 1. Implement security throughout with HMAC, CSRF, etc.
 1. Break out training interface into a separate plugin.
 1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
-1. Build working admin interface similar to CPanel enabling plugins to offer admin tools (e.g. deep learning training tools, analytics, inventory monitoring, CRMs).
+1. Build working admin interface similar to CPanel enabling plugins to offer admin tools in one central location (e.g. deep learning training tools, analytics, inventory monitoring, CRMs).
 1. Ensure metagolinter passes without any warnings.
 1. Ensure one simple package works from beginning to end along its "happy path."
 
