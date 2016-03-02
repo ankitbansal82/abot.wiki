@@ -2,18 +2,17 @@
 
 1. ~~Split abot into smaller pieces: break off anything outside core into packages~~
 1. ~~Migrate logging to `shared/logger`~~
-1. ~~Move abotp, abotc into abot executable.~~
+1. ~~Move abotp, abotc into abot executable~~
 1. ~~Split hard dependencies on external tools (e.g. Stripe, Twilio, SendGrid) into interfaces with optional package-based implementations (see golang's `pkg/database/sql` and the driver interface)~~
-1. ~~Make Heroku buildpack to automatically deploy Abots.~~
+1. ~~Make Heroku buildpack to automatically deploy Abots~~
+1. ~~Implement security throughout with HMAC, CSRF, etc.~~
+1. Break out training interface into a separate plugin
 1. Rename packages to plugins across abot and itsabot.org repos to prevent confusion with Go's concept of a package
 1. Improve inline (godoc) documentation
 1. Complete introductory developer guides
 1. Fix training interface UI
 1. Fix itsabot.org to work in Safari
 1. Improve initial setup for developers (devops)
-1. Implement security throughout with HMAC, CSRF, etc.
-1. Break out training interface into a separate plugin.
-1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
 1. Build working admin interface similar to CPanel enabling plugins to offer admin tools in one central location (e.g. deep learning training tools, analytics, inventory monitoring, CRMs).
 1. Ensure metagolinter passes without any warnings.
 1. Ensure one simple package works from beginning to end along its "happy path."
@@ -30,6 +29,7 @@
 1. Build output logs of all actions performed within the training interface to be consumed by a neural network
 1. Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
 1. Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
+1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
 
 ## v0.3
 
