@@ -8,7 +8,7 @@
 1. ~~Implement security throughout with HMAC, CSRF, etc.~~
 1. ~~Break out training interface into a separate plugin~~
 1. ~~Improve plugin manager to auto-sync plugins when downloaded~~
-1. Rename packages to plugins across abot and itsabot.org repos to prevent confusion with Go's concept of a package
+1. ~~Rename packages to plugins across abot and itsabot.org repos to prevent confusion with Go's concept of a package~~
 1. Improve inline (godoc) documentation
 1. Complete introductory developer guides
 1. Fix itsabot.org to work in Safari
