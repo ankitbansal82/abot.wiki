@@ -6,7 +6,7 @@
 1. ~~Split hard dependencies on external tools (e.g. Stripe, Twilio, SendGrid) into interfaces with optional package-based implementations (see golang's `pkg/database/sql` and the driver interface)~~
 1. ~~Make Heroku buildpack to automatically deploy Abots~~
 1. ~~Implement security throughout with HMAC, CSRF, etc.~~
-1. Break out training interface into a separate plugin
+1. ~~Break out training interface into a separate plugin~~
 1. Rename packages to plugins across abot and itsabot.org repos to prevent confusion with Go's concept of a package
 1. Improve inline (godoc) documentation
 1. Complete introductory developer guides
