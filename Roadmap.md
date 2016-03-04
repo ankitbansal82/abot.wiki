@@ -14,6 +14,11 @@
 1. Complete introductory developer guides
 1. Fix itsabot.org to work in Safari
 1. Improve initial setup for developers (devops)
+    * Ensure Postgres is installed, migrate the database
+    * Create a local admin User account in the database, ask the user for their email, password
+    * Update bash exports to include required vars (ABOT_SECRET, etc.)
+    * Install Onboard plugin
+    * Link to the Getting Started doc
 1. Ensure metagolinter passes without any warnings.
 1. Ensure one simple plugin works from beginning to end along its "happy path."
 
@@ -32,6 +37,7 @@
 1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
 1. Add plugin search and installation to Abot itself.
 1. Run automated tests on plugins prior to indexing them for search on itsabot.org. Ensure plugin.json exists and is valid, that the plugin uses a GLOCKFILE, and that the plugin compiles.
+1. Add a deploy command to Abot, `abot deploy`
 
 ## v0.3
 
