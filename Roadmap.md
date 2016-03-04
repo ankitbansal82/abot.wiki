@@ -15,9 +15,9 @@
     * ~~Create a local admin User account in the database, ask the user for their email, password~~
     * ~~Update bash exports to include required vars (ABOT_SECRET, etc.)~~
     * ~~Install Onboard plugin~~
+1. ~~Fix itsabot.org to work in Safari~~
 1. Improve inline (godoc) documentation
 1. Complete introductory developer guides
-1. Fix itsabot.org to work in Safari
 1. Ensure metagolinter passes without any warnings.
 1. Ensure one simple plugin works from beginning to end along its "happy path."
 
