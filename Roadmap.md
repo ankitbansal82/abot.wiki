@@ -10,20 +10,20 @@
 1. ~~Improve plugin manager to auto-sync plugins when downloaded~~
 1. ~~Rename packages to plugins across abot and itsabot.org repos to prevent confusion with Go's concept of a package~~
 1. ~~Build working admin interface similar to CPanel enabling plugins to offer admin tools in one central location (e.g. deep learning training tools, analytics, inventory monitoring, CRMs).~~
+1. ~~Improve initial setup for developers (devops)~~
+    * ~~Ensure Postgres is installed, migrate the database~~
+    * ~~Create a local admin User account in the database, ask the user for their email, password~~
+    * ~~Update bash exports to include required vars (ABOT_SECRET, etc.)~~
+    * ~~Install Onboard plugin~~
 1. Improve inline (godoc) documentation
 1. Complete introductory developer guides
 1. Fix itsabot.org to work in Safari
-1. Improve initial setup for developers (devops)
-    * Ensure Postgres is installed, migrate the database
-    * Create a local admin User account in the database, ask the user for their email, password
-    * Update bash exports to include required vars (ABOT_SECRET, etc.)
-    * Install Onboard plugin
-    * Link to the Getting Started doc
 1. Ensure metagolinter passes without any warnings.
 1. Ensure one simple plugin works from beginning to end along its "happy path."
 
 ## v0.2
 
+1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
 1. Write several "core" Abot plugins covering common use cases: weather, stocks, restaurant recommendations
 1. Design automated plugin install and removal processes similar to but more effective than Wordpress
 1. Enforce code standards, successful compilation for plugins indexed on itsabot.org
