@@ -1,6 +1,6 @@
 Plugins must include a plugin.json file that contains the following required and optional fields.
 
-```
+```json
 {
     "Name": "Unique Plugin Name",  **Required**
     "AbotVersions": ["0.1.0", "0.2.x"],
