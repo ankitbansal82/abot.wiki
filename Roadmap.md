@@ -9,11 +9,11 @@
 1. ~~Break out training interface into a separate plugin~~
 1. ~~Improve plugin manager to auto-sync plugins when downloaded~~
 1. ~~Rename packages to plugins across abot and itsabot.org repos to prevent confusion with Go's concept of a package~~
+1. ~~Build working admin interface similar to CPanel enabling plugins to offer admin tools in one central location (e.g. deep learning training tools, analytics, inventory monitoring, CRMs).~~
 1. Improve inline (godoc) documentation
 1. Complete introductory developer guides
 1. Fix itsabot.org to work in Safari
 1. Improve initial setup for developers (devops)
-1. Build working admin interface similar to CPanel enabling plugins to offer admin tools in one central location (e.g. deep learning training tools, analytics, inventory monitoring, CRMs).
 1. Ensure metagolinter passes without any warnings.
 1. Ensure one simple plugin works from beginning to end along its "happy path."
 
@@ -30,6 +30,7 @@
 1. Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
 1. Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
 1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
+1. Add plugin search and installation to Abot itself.
 
 ## v0.3
 
