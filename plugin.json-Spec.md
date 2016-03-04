@@ -3,12 +3,12 @@ Plugins must include a plugin.json file that contains the following required and
 ```
 {
     "Name": "Unique Plugin Name",  **Required**
-    "Abot-Versions": ["0.1.0", "0.2.x"],
+    "AbotVersions": ["0.1.0", "0.2.x"],
     "Maintainer": {
         "Name": String,
         "Email": String **Recommended**
     },
-    "Admin": {
+    "AdminPanel": {
         "Icon": "path/to/icon.{svg,png,jpg}"
     }
 }
