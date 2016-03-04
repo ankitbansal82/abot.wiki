@@ -31,6 +31,7 @@
 1. Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
 1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
 1. Add plugin search and installation to Abot itself.
+1. Run automated tests on plugins prior to indexing them for search on itsabot.org. Ensure plugin.json exists and is valid, that the plugin uses a GLOCKFILE, and that the plugin compiles.
 
 ## v0.3
 
