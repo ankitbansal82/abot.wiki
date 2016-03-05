@@ -25,6 +25,7 @@
 
 1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
 1. Write several "core" Abot plugins covering common use cases: weather, stocks, restaurant recommendations
+1. Write automated tests, use continuous integration
 1. Design automated plugin install and removal processes similar to but more effective than Wordpress
 1. Enforce code standards, successful compilation for plugins indexed on itsabot.org
 1. Support additional communication methods: email, web
