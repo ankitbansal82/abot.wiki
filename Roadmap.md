@@ -46,7 +46,7 @@
 1. Design and implement a user-preferences system enabling permanent global memory and learning over time across plugins
 1. Cryptographically sign and verify plugins are from their original author (similar to Google Play Store).
 1. Allow for Amazon Alexa-style trigger definitions (simply write out types of phrases that should act as triggers and have Abot break them down into Command/Object combinations)
-1. Improve NER using a combination of hashmaps and n-gram Bayesian Classifiers with shared globally available models (or another approach). This should reduce false positives dramatically with a negligible effect in increasing false negatives.
+1. Improve NER using a combination of hashmaps and n-gram Bayesian Classifiers with shared globally available models (or another approach). This should reduce false positives dramatically with a negligible increase in false negatives.
 
 ## v1.0
 
