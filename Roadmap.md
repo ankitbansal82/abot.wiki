@@ -47,6 +47,8 @@
 1. Cryptographically sign and verify plugins are from their original author (similar to Google Play Store).
 1. Allow for Amazon Alexa-style trigger definitions (simply write out types of phrases that should act as triggers and have Abot break them down into Command/Object combinations)
 1. Improve NER using a combination of hashmaps and n-gram Bayesian Classifiers with shared globally available models (or another approach). This should reduce false positives dramatically with a negligible increase in false negatives.
+1. Evaluate ways to add context to messages in core/message, filling in pronouns (e.g. "him" -> "Jim"), timezones ("at 10" -> "10:00AM PST"), etc. with standardized forms for easy processing by plugins.
+1. Expand Structured Input/NER to find Times, Places, and People in addition to Commands and Objects.
 
 ## v1.0
 
