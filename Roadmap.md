@@ -24,8 +24,8 @@
 ## v0.2
 
 1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
-1. Write several "core" Abot plugins covering common use cases: weather, stocks, restaurant recommendations
-1. Write automated tests, use continuous integration
+1. Write several "core" Abot plugins covering common use cases: ~~weather~~, stocks, restaurant recommendations
+1. Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.
 1. Design automated plugin install and removal processes similar to but more effective than Wordpress
 1. Enforce code standards, successful compilation for plugins indexed on itsabot.org
 1. Support additional communication methods: email, web
@@ -45,6 +45,8 @@
 1. Explore ways to make plugin development possible without editing code directly (visual editor, flow charts)
 1. Design and implement a user-preferences system enabling permanent global memory and learning over time across plugins
 1. Cryptographically sign and verify plugins are from their original author (similar to Google Play Store).
+1. Allow for Amazon Alexa-style trigger definitions (simply write out types of phrases that should act as triggers and have Abot break them down into Command/Object combinations)
+1. Improve NER using a combination of hashmaps and n-gram Bayesian Classifiers with shared globally available models (or another approach). This should reduce false positives dramatically with a negligible effect in increasing false negatives.
 
 ## v1.0
 
