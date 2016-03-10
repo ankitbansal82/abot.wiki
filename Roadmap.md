@@ -18,7 +18,7 @@
 1. ~~Fix itsabot.org to work in Safari~~
 1. ~~Ensure metagolinter passes without key warnings.~~
 1. ~~Ensure one simple plugin works from beginning to end along its "happy path." (https://github.com/itsabot/abot/plugin_weather)~~
-1. Improve inline (godoc) documentation
+1. ~~Improve inline (godoc) documentation~~
 1. Complete introductory developer guides
 
 ## v0.2
