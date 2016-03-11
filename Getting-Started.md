@@ -69,7 +69,7 @@ For every message Abot receives, Abot processes, routes, and responds to the mes
 
 **3\. Abot routes the message to the correct plugin:**
 *   Route: `find_indian`
-*   Plugin: `ava_restaurant`
+*   Plugin: `restaurant`
 
 **4\. The plugin generates a response:** `Sure, how does Newab of India sound? It's nearby.`
 
@@ -77,9 +77,34 @@ For every message Abot receives, Abot processes, routes, and responds to the mes
 
 Abot sends the response through the same channel the user chose, so if the user sends Abot a text, Abot will respond in text automatically. Thus, every message goes from User -> Abot -> Plugin -> Abot -> User.
 
+## Installing plugins
+
+Plugins are tiny executable servers written in Go. When Abot boots, it starts every plugin listed in your `plugins.json` file.
+
+Open up `plugins.json` in your text editor of choice, and add to the Dependencies, so it looks like:
+
+```json
+{
+    "Dependencies": {
+        "github.com/itsabot/plugin_onboard": "*",
+        "github.com/itsabot/plugin_weather": "*"
+    }
+}
+```
+
+Then in your terminal run:
+
+```bash
+$ abot plugin install
+Fetching 2 plugins...
+Installing plugins...
+Success!
+$ abot server
+```
+
 ## Your first plugin
 
-Plugins are tiny executable servers written in Go. When Abot boots, it starts every plugin listed in your `plugins.json` file. Abot provides all the tools you need to quickly and easily write these plugins through its shared library, which we'll learn about below.
+Abot provides all the tools you need to quickly and easily write these plugins through its shared library, which we'll learn about below.
 
 Let's build a "Hello World" plugin, which will introduce you to the plugin API. First, let's create our plugin directory:
 
