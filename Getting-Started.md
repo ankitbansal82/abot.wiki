@@ -27,7 +27,7 @@ Abot exposes a simple HTTP API, so you can easily connect it to send, process, a
 
 Ensure you've installed Go and PostgreSQL is running, then open your terminal and type:
 
-```
+```bash
 $ git clone git@www.itsabot.org:abot.git && cd abot
 $ chmod +x cmd/*.sh
 $ cmd/setup.sh
@@ -40,7 +40,7 @@ This will download Abot, set up your database, create an admin user, and install
 
 To communicate with Abot locally, talk to her using `abot console`. In another terminal (ensure `abot server` is still running), type:
 
-```
+```bash
 $ abot console +13105555555
 > Hi
 **Hi there!**
@@ -83,7 +83,7 @@ Plugins are tiny executable servers written in Go. When Abot boots, it starts ev
 
 Let's build a "Hello World" plugin, which will introduce you to the plugin API. First, let's create our plugin directory:
 
-```
+```bash
 $ mkdir plugins/abot_hello
 ```
 
@@ -93,24 +93,24 @@ Now let's take a look at the contents of a simple plugin. You should download an
 
 At this point, you've downloaded the complete Hello World plugin from above ([abot_hello.go](http://pastebin.com/raw/zPY2sTuT)) and saved it to plugins/abot_hello/abot_hello.go. Let's ensure that Abot knows about the new plugin by adding it to the plugins.json file.
 
-```
+```json
 {
-	"name": "abot",
-	"version": "0.0.1",
-	"dependencies": {
-		"abot_hello": "*"
+	"Dependencies": {
+		"github.com/itsabot/plugin_onboard": "*"
 	}
 }
 ```
 
 Now we'll recompile and install Abot and run it. From your terminal, type:
 
-`$ go install ./... && abot -s`
-
-You should see Abot boot with a line or two mentioning our new plugin, abot_hello. Let's test it out. Open another terminal while abot -s is still running, and type:
-
+```bash
+$ go install ./... && abot server
 ```
-$ abotc localhost:4200 +13105555555
+
+You should see Abot boot with a line or two mentioning our new plugin, abot_hello. Let's test it out. Open another terminal while `abot server` is still running, and type:
+
+```bash
+$ abot console +13105555555
 > Say something
 Hello World!
 ```
@@ -125,7 +125,7 @@ First we'll need an SMS provider. We'll use Twilio, but you can use any provider
 
 Sign up for Twilio here: [https://www.twilio.com/](https://www.twilio.com/). Take note of your assigned account SID, auth token, and Twilio phone number. You'll want to set the following environment variables in your ~/.bash_profile or ~/.bashrc:
 
-```
+```bash
 export TWILIO_ACCOUNT_SID="REPLACE"
 export TWILIO_AUTH_TOKEN="REPLACE"
 export TWILIO_PHONE="REPLACE"
@@ -139,7 +139,7 @@ In order to communicate with Abot over SMS, Twilio has to be able to reach Abot,
 
 For this guide we'll deploy to Heroku to keep things simple, but Go and Abot make it easy to deploy on any web server. To learn about deploying a Go project on Heroku, first familiarize yourself with this tutorial from Heroku: [Getting Started with Go on Heroku](https://devcenter.heroku.com/articles/getting-started-with-go). Once you have a grasp of what we're doing, open a terminal and run:
 
-```
+```bash
 $ echo 'web: abot -s' > Procfile
 $ heroku create
 $ heroku config:set TWILIO_ACCOUNT_SID=REPLACE \
