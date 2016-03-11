@@ -4,7 +4,7 @@ You'll learn:
 
 *   How to install Abot and connect your assistant to a database.
 *   How Abot thinks and processes messages.
-*   How to build a simple package for Abot.
+*   How to build a simple plugin for Abot.
 
 But before we begin, it's pronounced _Eh-Bot_, like the Canadians, not _uh-bot._
 
@@ -68,11 +68,11 @@ Abot's core consists of three parts:
 
 1. An API that accepts natural language inputs.
 1. A state machine that tracks grammar and context across inputs, enabling the chaining of commands.
-1. A router that selects the appropriate packages to send the input based on the current command and past context.
+1. A router that selects the appropriate plugins to send the input based on the current command and past context.
 
 It combines those three parts with tools and libraries designed to make programming a digital assistant as quick and fun as possible.
 
-For every message Abot receives, Abot processes, routes, and responds to the message. Actually deciding what to say is the role of packages. Let's take a look at an example:
+For every message Abot receives, Abot processes, routes, and responds to the message. Actually deciding what to say is the role of plugins. Let's take a look at an example:
 
 **1\. User sends a message via the console, SMS, email, etc.:**
 `Show me Indian restaurants nearby.`
@@ -81,31 +81,31 @@ For every message Abot receives, Abot processes, routes, and responds to the mes
 *   Commands: `[Show]`
 *   Objects: `[me, Indian restaurants nearby]`
 
-**3\. Abot routes the message to the correct package:**
+**3\. Abot routes the message to the correct plugin:**
 *   Route: `find_indian`
-*   Package: `ava_restaurant`
+*   Plugin: `ava_restaurant`
 
-**4\. The package generates a response:** `Sure, how does Newab of India sound? It's nearby.`
+**4\. The plugin generates a response:** `Sure, how does Newab of India sound? It's nearby.`
 
 **5\. Abot sends the response to the user.**
 
-Abot sends the response through the same channel the user chose, so if the user sends Abot a text, Abot will respond in text automatically. Thus, every message goes from User -> Abot -> Package -> Abot -> User.
+Abot sends the response through the same channel the user chose, so if the user sends Abot a text, Abot will respond in text automatically. Thus, every message goes from User -> Abot -> Plugin -> Abot -> User.
 
-## Your first package
+## Your first plugin
 
-Packages are tiny executable servers written in Go. When Abot boots, it starts every package listed in your `packages.json` file. Abot provides all the tools you need to quickly and easily write these packages through its shared library, which we'll learn about below.
+Plugins are tiny executable servers written in Go. When Abot boots, it starts every plugin listed in your `plugins.json` file. Abot provides all the tools you need to quickly and easily write these plugins through its shared library, which we'll learn about below.
 
-Let's build a "Hello World" package, which will introduce you to the package API. First, let's create our package directory:
+Let's build a "Hello World" plugin, which will introduce you to the plugin API. First, let's create our plugin directory:
 
 ```
-$ mkdir packages/abot_hello
+$ mkdir plugins/abot_hello
 ```
 
-Now let's take a look at the contents of a simple package. You should download and copy this working version and save it to packages/abot_hello/[abot_hello.go](http://pastebin.com/raw/zPY2sTuT). Be sure to read through the comments in the file, as the comments will explain the API as its introduced and used.
+Now let's take a look at the contents of a simple plugin. You should download and copy this working version and save it to plugins/abot_hello/[abot_hello.go](http://pastebin.com/raw/zPY2sTuT). Be sure to read through the comments in the file, as the comments will explain the API as its introduced and used.
 
-### Package Setup
+### Plugin Setup
 
-At this point, you've downloaded the complete Hello World package from above ([abot_hello.go](http://pastebin.com/raw/zPY2sTuT)) and saved it to packages/abot_hello/abot_hello.go. Let's ensure that Abot knows about the new package by adding it to the packages.json file.
+At this point, you've downloaded the complete Hello World plugin from above ([abot_hello.go](http://pastebin.com/raw/zPY2sTuT)) and saved it to plugins/abot_hello/abot_hello.go. Let's ensure that Abot knows about the new plugin by adding it to the plugins.json file.
 
 ```
 {
@@ -121,7 +121,7 @@ Now we'll recompile and install Abot and run it. From your terminal, type:
 
 `$ go install ./... && abot -s`
 
-You should see Abot boot with a line or two mentioning our new package, abot_hello. Let's test it out. Open another terminal while abot -s is still running, and type:
+You should see Abot boot with a line or two mentioning our new plugin, abot_hello. Let's test it out. Open another terminal while abot -s is still running, and type:
 
 ```
 $ abotc localhost:4200 +13105555555
@@ -129,7 +129,7 @@ $ abotc localhost:4200 +13105555555
 Hello World!
 ```
 
-Abot just routed your message to the package based on the trigger defined in our abot_hello.go. The state machine told it to respond with "Hello World!" when it entered its first state, and since there were no other states, that state is replayed every time a new message matching abot_hello.go's trigger is sent to Abot. Now let's try to connect Abot to SMS, so it responds to our text messages.
+Abot just routed your message to the plugin based on the trigger defined in our abot_hello.go. The state machine told it to respond with "Hello World!" when it entered its first state, and since there were no other states, that state is replayed every time a new message matching abot_hello.go's trigger is sent to Abot. Now let's try to connect Abot to SMS, so it responds to our text messages.
 
 ## Configuring SMS
 
@@ -183,6 +183,6 @@ Sometimes responses via Twilio take a few seconds, but you should get a reply ba
 
 As next steps, try:
 
-*   Building [Advanced Packages](/guides/advanced_packages)
+*   Building [Advanced Plugins](/guides/advanced_plugins)
 *   Learning [How to Contribute](#/)
 *   See what's on our [Roadmap](#/)
