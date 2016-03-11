@@ -28,39 +28,25 @@ Abot exposes a simple HTTP API, so you can easily connect it to send, process, a
 Ensure you've installed Go and PostgreSQL is running, then open your terminal and type:
 
 ```
-$ git clone git@www.itsabot.org:abot.git
-$ cd abot
-$ createdb abot
+$ git clone git@www.itsabot.org:abot.git && cd abot
 $ chmod +x cmd/*.sh
-$ cmd/migrateup.sh
+$ cmd/setup.sh
+$ abot server
 ```
 
-This will download Abot and set up your database. Then run:
-
-```
-$ go install ./...
-$ abot -s
-```
-
-to start your server. The `-s` flag stands for "server", and it will run by default on port 4200, though that can be set through the PORT environment variable.
+This will download Abot, set up your database, create an admin user, and install Abot with a user onboarding plugin. The port Abot runs on can be configured through the PORT environment variable in your ~/.bashrc or ~/.bash_profile.
 
 ## Communicating with Abot
 
-To communicate with Abot locally, talk to her using `abotc`, the Abot console. In another terminal (ensure `abot -s` is still running), type:
+To communicate with Abot locally, talk to her using `abot console`. In another terminal (ensure `abot server` is still running), type:
 
 ```
-$ abotc localhost:4200 +13105555555
+$ abot console +13105555555
 > Hi
 **Hi there!**
 ```
 
-You should see Abot's response! Go ahead and play around with some commands to get a feel for Abot's default behaviors:
-
-1.  Find me a nice, French wine
-1.  What's a good restaurant nearby?
-1.  My car broke down!
-
-In the next 40 minutes, you'll learn how to customize these commands, integrate with SMS, and create your own.
+You should see Abot's response! Abot won't do much at this point--we'll add plugins to add functionality. In the next 40 minutes, you'll learn how to customize these commands, integrate with SMS, and create your own.
 
 ## Understanding how Abot works
 
