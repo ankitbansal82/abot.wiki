@@ -39,6 +39,7 @@
 1. Add plugin search and installation to Abot itself.
 1. Run automated tests on plugins prior to indexing them for search on itsabot.org. Ensure plugin.json exists and is valid, that the plugin uses a GLOCKFILE, and that the plugin compiles.
 1. Add a deploy command to Abot, `abot deploy`
+1. Build in support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, Pre-Response, Post-Response. This enables easy and automatic integration with analytics plugins, training, etc.
 
 ## v0.3
 
