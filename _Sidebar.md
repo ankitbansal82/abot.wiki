@@ -5,7 +5,9 @@
 ### Help
 * [Google Group](https://groups.google.com/forum/#!forum/abot-discussion)
 
-### [API Reference](https://godoc.org/github.com/itsabot/abot)
+### Resources
+* [API Reference](https://godoc.org/github.com/itsabot/abot)
+* [plugin.json Spec](https://github.com/itsabot/abot/wiki/plugin.json-Spec)
 
 ### Guides
 * [Getting Started](https://github.com/itsabot/abot/wiki/Getting-Started)
