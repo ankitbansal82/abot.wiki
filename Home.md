@@ -1,6 +1,4 @@
-# Abot
-
-The digital assistant framework, helping you build assistants in the style of Apple's Siri, Amazon's Alexa, and Facebook's M.
+**Abot** is a digital assistant framework, helping you build assistants in the style of Apple's Siri, Amazon's Alexa, and Facebook's M.
 
 - [x] Customize and extend your Abot with plugins
 - [x] Scalable, micro-service architecture
