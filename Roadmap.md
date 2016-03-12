@@ -1,5 +1,7 @@
 ## v0.1
 
+**Shipping March 16, 2016**
+
 1. Final touches, bugfixes, improvements
 1. ~~Split abot into smaller pieces: break off anything outside core into packages~~
 1. ~~Migrate logging to `shared/logger`~~
@@ -24,6 +26,8 @@
 
 ## v0.2
 
+**Shipping June 1, 2016**
+
 1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
 1. Write several "core" Abot plugins covering common use cases: ~~weather~~, stocks, restaurant recommendations, reminders, shopping lists
 1. Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.
@@ -41,8 +45,11 @@
 1. Run automated tests on plugins prior to indexing them for search on itsabot.org. Ensure plugin.json exists and is valid, that the plugin uses a GLOCKFILE, and that the plugin compiles.
 1. Add a deploy command to Abot, `abot deploy`
 1. Build in support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, Pre-Response, Post-Response. This enables easy and automatic integration with analytics plugins, training, etc.
+1. Design and launch mentorship program.
 
 ## v0.3
+
+**Shipping August 1, 2016**
 
 1. Explore ways to make plugin development possible without editing code directly (visual editor, flow charts)
 1. Design and implement a user-preferences system enabling permanent global memory and learning over time across plugins
@@ -53,6 +60,8 @@
 1. Expand Structured Input/NER to find Times, Places, and People in addition to Commands and Objects.
 
 ## v1.0
+
+**Shipping December 1, 2016**
 
 1. Offer simple deployment and hosting options for Abots with pre-configured defaults
 1. Provide automatic upgrades and plugin installs through hosting solution with generated tests
