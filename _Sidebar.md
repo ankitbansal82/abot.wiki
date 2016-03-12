@@ -1,11 +1,14 @@
-[Home](https://github.com/itsabot/abot/wiki)
+## Abot
+* [Home](https://github.com/itsabot/abot/wiki)
+* [Roadmap](https://github.com/itsabot/abot/wiki/Roadmap)
 
-[Roadmap](https://github.com/itsabot/abot/wiki/Roadmap)
+### Help
 
-[API](https://godoc.org/github.com/itsabot/abot)
+* [Google Group](https://groups.google.com/forum/#!forum/abot-discussion)
 
-Guides
+### [API Reference](https://godoc.org/github.com/itsabot/abot)
 
+### Guides
 * [Getting Started](https://github.com/itsabot/abot/wiki/Getting-Started)
 * [Building a Plugin](https://github.com/itsabot/abot/wiki/Building-a-Plugin)
 * [Adding SMS Messaging](https://github.com/itsabot/abot/wiki/Adding-SMS-Messaging-to-Abot)
