@@ -1,5 +1,5 @@
 Plugins provide the functionality of Abot. Whether you want to support a new
-conversation topic, or drive the user to make a purchase, you'll probably want
+conversation topic or drive the user to make a purchase, you'll probably want
 to build a plugin.
 
 Before you start, you should search for existing plugins on
