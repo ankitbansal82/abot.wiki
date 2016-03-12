@@ -1,5 +1,6 @@
 ## v0.1
 
+1. Final touches, bugfixes, improvements
 1. ~~Split abot into smaller pieces: break off anything outside core into packages~~
 1. ~~Migrate logging to `shared/logger`~~
 1. ~~Move abotp, abotc into abot executable~~
@@ -19,7 +20,7 @@
 1. ~~Ensure metagolinter passes without key warnings.~~
 1. ~~Ensure one simple plugin works from beginning to end along its "happy path." (https://github.com/itsabot/abot/plugin_weather)~~
 1. ~~Improve inline (godoc) documentation~~
-1. Complete introductory developer guides
+1. ~~Complete introductory developer guides~~
 
 ## v0.2
 
