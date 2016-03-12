@@ -1,6 +1,6 @@
 Plugins provide the functionality of Abot. Whether you want to support a new conversation topic, or drive the user to make a purchase, you'll probably want to build a plugin.
 
-Before you start, you should search for existing plugins on [itsabot.org/plugins](https://www.itsabot.org/plugins), as it's possible someone in the community has already built what you're setting out to do. Add whatever plugin you need there to your `plugins.json` file and run `abotp` to pull it in. Be sure to follow its README for instructions on integrating the plugin too, as some plugins require some minor code changes to use.
+Before you start, you should search for existing plugins on [itsabot.org/plugins](https://www.itsabot.org/plugins), as it's possible someone in the community has already built what you're setting out to do. Add whatever plugin you need there to your `plugins.json` file and run `abot plugin install` to pull it in. Be sure to follow its README for instructions on integrating the plugin too, as some plugins require some minor code changes to use.
 
 If you can't find a relevant plugin on [itsabot.org/plugins](https://www.itsabot.org/plugins), then you'll want to build a plugin. This guide will walk you through the basic components of plugins and show you how to achieve advanced features like branching conversations easily.
 
@@ -268,9 +268,71 @@ You saw a new API above called dt.Memory. This is a core component of Abot's lib
 
 ## Advanced state machine features
 
-### Skipping by memory
+### Skip if Complete
+
+Sometimes you only need to ask a user something once, not everytime they start
+using a plugin. For example, if I needed to know a user's name, I should only
+need to ask once. We can achieve this using SkipIfComplete like so:
+
+```go
+// Within your states
+{
+	SkipIfComplete: true,
+	OnEntry: func(in *dt.Msg) string {
+		return "What's your name?"
+	},
+	OnInput: func(in *dt.Msg) {
+		// Build this function.
+		name := extractName(in) 
+		sm.SetMemory(in, "name", name)
+	},
+	Complete: func(in *dt.Msg) (bool, string) {
+		return sm.HasMemory(in, "name"), ""
+	},
+}
+```
+
+If set to true, the state machine will first check if the state is complete (in
+the above case, if Abot has any memory of "name." If it does, then this state is
+skipped entirely.
 
 ### Tasks
+
+Often you'll want to perform some pretty common task in Abot, like
+requesting a user's shipping address or payment information. Tasks make common
+requests easy. Simply add one of the predefined
+[request types](https://godoc.org/github.com/itsabot/abot/shared/task#Type) to
+your states, and Abot will request the information from the user without any
+further work on your part.
+
+Let's take a look at how it works.
+
+```go
+{
+	sm.SetStates(
+		[]dt.State{
+			{
+				// your states here
+			},
+		}
+		task.New(sm, task.RequestAddress, "shipping_address"),
+		[]dt.State{
+			{
+				// your states here
+			},
+		}
+	)
+}
+```
+
+Note that the label we give our task (here "shipping_address") allows us to
+jump to that task as described in the section on
+[jumping to specific states](https://github.com/itsabot/abot/wiki/Building-a-Plugin#jumping-to-specific-states).
+Finally you can see by the documentation for task.New() that it's just returning
+another predefined []dt.State{}, one designed to do whatever task needs doing.
+Have a great idea for a task?
+[Suggest we build it!](https://groups.google.com/forum/#!forum/abot-discussion),
+or [contribute one yourself!](https://github.com/itsabot/abot/wiki/How-to-Contribute).
 
 ### Branching conversations
 
