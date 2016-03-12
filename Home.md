@@ -14,7 +14,7 @@ Learn where we stand and where we're heading on Abot's [Roadmap](https://github.
 * [Building a Plugin](https://github.com/itsabot/abot/wiki/Building-a-Plugin)
 * [Adding SMS Messaging](https://github.com/itsabot/abot/wiki/Adding-SMS-Messaging-to-Abot)
 * [Using the Plugin Manager](https://github.com/itsabot/abot/wiki/Using-the-Plugin-Manager)
-* [Deploying to Heroku](https://github.com/itsabot/abot/wiki/Deploying-To-Heroku)
+* [Deploying to Heroku](https://github.com/itsabot/abot/wiki/Getting-Started#deploying-your-abot)
 
 ## Contributing
 
