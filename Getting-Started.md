@@ -213,7 +213,7 @@ you have a grasp of what we're doing, open a terminal and run:
 $ echo 'web: abot server' > Procfile
 $ heroku create --buildpack https://github.com/itsabot/heroku-buildpack-go
 $ heroku addons:create heroku-postgresql:hobby-dev --version 9.5
-$ heroku pg:psql < db/migrations/up/*.sql
+$ cat db/migrations/up/*.sql | heroku pg:psql
 $ git push heroku master
 $ heroku open
 ```
