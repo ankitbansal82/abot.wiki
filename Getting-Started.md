@@ -164,8 +164,8 @@ At this point, you've downloaded the complete Hello World plugin from above
 ([abot_hello.go](http://pastebin.com/raw/zPY2sTuT)) and saved it to
 `$GOPATH/{{YOUR_USERNAME}}/abot_hello`.
 
-Let's create a simple `plugin.json` file for Abot according to the (plugin.json
-spec)[https://github.com/itsabot/abot/wiki/plugin.json-Spec]:
+Let's create a simple `plugin.json` file for Abot according to the [plugin.json
+spec](https://github.com/itsabot/abot/wiki/plugin.json-Spec):
 
 ```json
 {
@@ -184,7 +184,7 @@ $ glock save github.com/{{YOUR_USERNAME}}/abot_hello
 ```
 
 That should create a `GLOCKFILE`, which we'll commit to git. First go to
-(github.com)[https://github.com] and create a new public repo for our plugin.
+https://github.com and create a new public repo for our plugin.
 The name should match the folder we've created so far: `abot_hello`.
 
 ```bash
@@ -232,7 +232,7 @@ Abot.
 ## Deploying your Abot
 
 To make Abot available to the outside world, we'll have deploy it to a server.
-Eventually (https://www.itsabot.org) will offer easy deployment ([see the
+Eventually https://www.itsabot.org will offer easy deployment ([see the
 roadmap](https://github.com/itsabot/abot/wiki/Roadmap)) but for now we'll
 deploy our Abot on [Heroku](https://heroku.com) to keep things simple. Go and
 Abot do make it easy to deploy on any web server, though.
@@ -282,10 +282,9 @@ First we'll need an SMS provider. We'll use Twilio since we've already written
 a driver for that, but you can use any provider in the same way as here by
 fulfilling the interface defined in `itsabot/abot/shared/interface/sms/driver`
 
-Sign up for Twilio here: [https://www.twilio.com/](https://www.twilio.com/).
-Take note of your assigned account SID, auth token, and Twilio phone number.
-You'll want to set the following environment variables in your ~/.bash_profile
-or ~/.bashrc:
+Sign up for Twilio here: https://www.twilio.com.  Take note of your assigned
+account SID, auth token, and Twilio phone number.  You'll want to set the
+following environment variables in your ~/.bash_profile or ~/.bashrc:
 
 ```bash
 export TWILIO_ACCOUNT_SID="REPLACE"
@@ -322,7 +321,7 @@ special `POST /twilio` route to Abot.
 Let's also make sure that Twilio knows how to communicate with our app.
 Configure your Twilio account to POST to that route every time Twilio receives
 a message. To do that, go to
-(https://www.twilio.com/user/account/messaging/phone-numbers) and modify
+https://www.twilio.com/user/account/messaging/phone-numbers and modify
 **Request URL** to be `your-url.com/twilio` set to HTTP POST. If you don't have
 a URL yet, don't worry; we'll get you one in the next step, Deploying your
 Abot.
