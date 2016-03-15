@@ -50,6 +50,7 @@
 1. Add a deploy command to Abot, `abot deploy`
 1. Build in support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, Pre-Response, Post-Response, Post-{{handlerName}}. This enables easy and automatic integration with analytics plugins, training, etc.
 1. Design and launch mentorship program.
+1. Improve styling of default Abot front-end
 1. ~~Set up Travis CI~~
 
 ## v0.3
