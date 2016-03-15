@@ -3,6 +3,8 @@
 **Shipping March 16, 2016**
 
 1. Final touches, bugfixes, improvements
+    * Fix Heroku buildpack
+    * Run through Getting Started guide, ensure it's correct from beginning to end
 1. ~~Split abot into smaller pieces: break off anything outside core into packages~~
 1. ~~Migrate logging to `shared/logger`~~
 1. ~~Move abotp, abotc into abot executable~~
