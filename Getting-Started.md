@@ -194,21 +194,22 @@ $ git push origin -u master
 ```
 
 Now let's ensure that Abot knows about the new plugin by adding it to the
-plugins.json file.
+plugins.json file in your Abot folder. After you change directory back into
+your Abot folder, edit `plugins.json` like so:
 
 ```json
 {
 	"Dependencies": {
 		"github.com/itsabot/plugin_onboard": "*",
-                "github.com/{{YOUR_USERNAME}}/abot_hello": "*"
+		"github.com/{{YOUR_USERNAME}}/abot_hello": "*"
 	}
 }
 ```
 
-Now we'll recompile and install Abot and run it. From your terminal, type:
+Now we'll fetch our plugin from Github and run it. From your terminal, type:
 
 ```bash
-$ go install ./... && abot server
+$ abot plugin install && abot server
 ```
 
 You should see Abot boot with a line or two mentioning our new plugin,
