@@ -46,7 +46,6 @@ and type:
 ```bash
 $ mkdir -p $GOPATH/src/github.com/itsabot && cd $GOPATH/src/github.com/itsabot
 $ git clone git@github.com:itsabot/abot.git && cd abot
-$ chmod +x cmd/*.sh
 $ cmd/setup.sh
 $ abot server
 ```
