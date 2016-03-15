@@ -12,7 +12,7 @@ Looking for ways to contribute to Abot? Whether you want to add new conversation
 
 One of the most impactful contributions to Abot is building a new plugin. Please see the following list of desired plugins for inspiration:
 
-* **Stock search:** Look up stocks by ticker symbol and provide some useful performance measures (e.g. P/E). "Find me a "
+* **Stock search:** Look up stocks by ticker symbol and provide some useful performance measures (e.g. P/E). "How is Apple's stock doing?"
     * Idea: Allow for stock purchases connected to various services
 * **Shopping list:** Remember things to buy and optionally sort them by store. "What do I need from Costco?"
 * **Restaurant recommendations:** Recommend restaurants based on a person's location. "Can you find me a good Indian restaurant?"
