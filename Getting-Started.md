@@ -222,7 +222,7 @@ $ git push heroku master
 $ heroku open
 ```
 
-Be sure to replace REPLACE above with your values from before. If everything
+Be sure to replace YOURURL above with a user-presentable URL. If everything
 booted correctly, you'll see the *"Congratulations, you're running Abot!"*
 screen. If not, you can track down any issues with `heroku logs --tail`.
 
