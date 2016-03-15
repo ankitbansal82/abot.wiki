@@ -68,10 +68,11 @@ remember the phone number you use (which should be in the format of
 ```bash
 $ abot console +13105555555
 > Hi
-**Hi there!**
+**Hi there. :)**
 ```
 
-Replace the phone number above with the number you used for Sign Up.
+Replace the phone number above with the number you used for Sign Up to connect
+to the console.
 
 You should see Abot's response! Abot won't do much at this point--we'll add
 plugins to add functionality. In the next 40 minutes, you'll learn how to
@@ -138,6 +139,7 @@ Then in your terminal run:
 ```bash
 $ abot plugin install
 Fetching 2 plugins...
+Fetching dependencies...
 Installing plugins...
 Success!
 $ abot server
