@@ -44,7 +44,7 @@ Ensure you've installed Go and PostgreSQL is running, then open your terminal
 and type:
 
 ```bash
-$ mkdir -p $GOPATH/itsabot && cd $GOPATH/itsabot
+$ mkdir -p $GOPATH/src/github.com/itsabot && cd $GOPATH/src/github.com/itsabot
 $ git clone git@www.itsabot.org:abot.git && cd abot
 $ chmod +x cmd/*.sh
 $ cmd/setup.sh
