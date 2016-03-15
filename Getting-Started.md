@@ -214,6 +214,10 @@ $ echo 'web: abot server' > Procfile
 $ heroku create --buildpack https://github.com/itsabot/heroku-buildpack-go
 $ heroku addons:create heroku-postgresql:hobby-dev --version 9.5
 $ cat db/migrations/up/*.sql | heroku pg:psql
+$ cat data/cities.csv | heroku pg:psql -c "COPY cities(name, countrycode) FROM stdin DELIMITER ',' CSV;"
+$ heroku config:add ABOT_ENV=production \
+ABOT_URL="https://YOURURL" \
+ABOT_SECRET=$(< /dev/urandom tr -dc _A-Z-a-z-0-9 | head -c${1:-64};echo;)
 $ git push heroku master
 $ heroku open
 ```
