@@ -58,14 +58,20 @@ configured through the PORT environment variable in your ~/.bashrc or
 
 ## Communicating with Abot
 
-To communicate with Abot locally, talk to her using `abot console`. In another
-terminal (ensure `abot server` is still running), type:
+To communicate with Abot locally, talk to her using `abot console`. But to
+communicate with Abot, we'll first need to sign up. Go to http://localhost:4200
+and click `Sign up` in the header. Fill in appropriate information, and
+remember the phone number you use (which should be in the format of
+`+13105555555` -- no spaces with a leading +1). In another terminal (ensure
+`abot server` is still running), type:
 
 ```bash
 $ abot console +13105555555
 > Hi
 **Hi there!**
 ```
+
+Replace the phone number above with the number you used for Sign Up.
 
 You should see Abot's response! Abot won't do much at this point--we'll add
 plugins to add functionality. In the next 40 minutes, you'll learn how to
