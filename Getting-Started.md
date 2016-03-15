@@ -350,5 +350,5 @@ back soon,
 As next steps, try:
 
 *   [Building a Plugin](https://github.com/itsabot/abot/wiki/Building-a-Plugin)
-*   Learning [How to Contribute](https://github.com/itsabot/abot/wiki)
+*   Learning [How to Contribute](https://github.com/itsabot/abot/wiki/How-to-Contribute)
 *   Seeing what's on our [Roadmap](https://github.com/itsabot/abot/wiki/Roadmap)
