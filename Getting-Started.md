@@ -147,7 +147,8 @@ Let's build a "Hello World" plugin, which will introduce you to the plugin API.
 First, let's create our plugin directory:
 
 ```bash
-$ mkdir plugins/abot_hello
+$ mkdir -p $GOPATH/{{YOUR_GITHUB_USERNAME}}/abot_hello
+$ cd $GOPATH/{{YOUR_GITHUB_USERNAME}}/abot_hello
 ```
 
 Now let's take a look at the contents of a simple plugin. You should download
@@ -161,13 +162,45 @@ as its introduced and used.
 
 At this point, you've downloaded the complete Hello World plugin from above
 ([abot_hello.go](http://pastebin.com/raw/zPY2sTuT)) and saved it to
-plugins/abot_hello/abot_hello.go. Let's ensure that Abot knows about the new
-plugin by adding it to the plugins.json file.
+`$GOPATH/{{YOUR_USERNAME}}/abot_hello`.
+
+Let's create a simple `plugin.json` file for Abot according to the (plugin.json
+spec)[https://github.com/itsabot/abot/wiki/plugin.json-Spec]:
+
+```json
+{
+    "Name": "HelloAbot"
+}
+```
+
+Note that the name must be globally unique among all plugins, so be sure to
+change the name above to something unique.
+
+Finally let's lock our dependencies, so we can reproduce builds. Run the
+following:
+
+```bash
+$ glock save github.com/{{YOUR_USERNAME}}/abot_hello
+```
+
+That should create a `GLOCKFILE`, which we'll commit to git. First go to
+(github.com)[https://github.com] and create a new public repo for our plugin.
+The name should match the folder we've created so far: `abot_hello`.
+
+```bash
+$ git add . && git commit -m "Initial commit"
+$ git remote origin add git@github.com:{{YOUR_USERNAME}}/abot_hello.git
+$ git push origin -u master
+```
+
+Now let's ensure that Abot knows about the new plugin by adding it to the
+plugins.json file.
 
 ```json
 {
 	"Dependencies": {
-		"github.com/itsabot/plugin_onboard": "*"
+		"github.com/itsabot/plugin_onboard": "*",
+                "github.com/{{YOUR_USERNAME}}/abot_hello": "*"
 	}
 }
 ```
@@ -184,16 +217,15 @@ still running, and type:
 
 ```bash
 $ abot console +13105555555
-> Say something
-Hello World!
+> Hello
+Hi there. :)
 ```
 
 Abot just routed your message to the plugin based on the trigger defined in our
 abot_hello.go. The state machine told it to respond with "Hello World!" when it
 entered its first state, and since there were no other states, that state is
 replayed every time a new message matching abot_hello.go's trigger is sent to
-Abot. Now let's try to connect Abot to SMS, so it responds to our text
-messages.
+Abot.
 
 
 ## Deploying your Abot
