@@ -1,32 +1,11 @@
-## v0.1
+## Releases
 
-**Shipping March 16, 2016**
+* v0.1.0: March 15, 2016 ([Download](https://github.com/itsabot/abot/releases/tag/v0.1.0)) ([Change log](https://github.com/itsabot/abot/wiki/v0.1.0))
 
-1. ~~Final touches, bugfixes, improvements~~
-    * ~~Fix Heroku buildpack~~
-    * ~~Run through Getting Started guide, ensure it's correct from beginning to end~~
-1. ~~Split abot into smaller pieces: break off anything outside core into packages~~
-1. ~~Migrate logging to `shared/logger`~~
-1. ~~Move abotp, abotc into abot executable~~
-1. ~~Split hard dependencies on external tools (e.g. Stripe, Twilio, SendGrid) into interfaces with optional plugin-based implementations (see golang's `pkg/database/sql` and the driver interface)~~
-1. ~~Make Heroku buildpack to automatically deploy Abots~~
-1. ~~Implement security throughout with HMAC, CSRF, etc.~~
-1. ~~Break out training interface into a separate plugin~~
-1. ~~Improve plugin manager to auto-sync plugins when downloaded~~
-1. ~~Rename packages to plugins across abot and itsabot.org repos to prevent confusion with Go's concept of a package~~
-1. ~~Build working admin interface similar to CPanel enabling plugins to offer admin tools in one central location (e.g. deep learning training tools, analytics, inventory monitoring, CRMs).~~
-1. ~~Improve initial setup for developers (devops)~~
-    * ~~Ensure Postgres is installed, migrate the database~~
-    * ~~Create a local admin User account in the database, ask the user for their email, password~~
-    * ~~Update bash exports to include required vars (ABOT_SECRET, etc.)~~
-    * ~~Install Onboard plugin~~
-1. ~~Fix itsabot.org to work in Safari~~
-1. ~~Ensure metagolinter passes without key warnings.~~
-1. ~~Ensure one simple plugin works from beginning to end along its "happy path." (https://github.com/itsabot/abot/plugin_weather)~~
-1. ~~Improve inline (godoc) documentation~~
-1. ~~Complete introductory developer guides~~
 
-## v0.2
+## Upcoming
+
+### v0.2.0
 
 **Shipping June 1, 2016**
 
@@ -53,7 +32,7 @@
 1. Improve styling of default Abot front-end
 1. ~~Set up Travis CI~~
 
-## v0.3
+### v0.3.0
 
 **Shipping August 1, 2016**
 
@@ -66,7 +45,7 @@
 1. Expand Structured Input/NER to find Times, Places, and People in addition to Commands and Objects.
 1. Handle multiple requests in the same message by detecting/splitting messages into multiple independent clauses
 
-## v1.0
+### v1.0.0
 
 **Shipping December 1, 2016**
 
