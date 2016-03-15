@@ -39,15 +39,17 @@
 1. Write plugins for lightweight performance monitoring, usage analytics, and error tracking with notifications
 1. Distribute and share training efforts of the Abot community with opt-in centralized training
 1. Support plugins hosted off github
-1. Build output logs of all actions performed within the training interface to be consumed by a neural network
-1. Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
-1. Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
+1. Complete training plugin
+    * Build output logs of all actions performed within the training interface to be consumed by a neural network
+    * Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
+    * Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
 1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
 1. Add plugin search and installation to Abot itself.
 1. Run automated tests on plugins prior to indexing them for search on itsabot.org. Ensure plugin.json exists and is valid, that the plugin uses a GLOCKFILE, and that the plugin compiles.
 1. Add a deploy command to Abot, `abot deploy`
-1. Build in support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, Pre-Response, Post-Response. This enables easy and automatic integration with analytics plugins, training, etc.
+1. Build in support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, Pre-Response, Post-Response, Post-{{handlerName}}. This enables easy and automatic integration with analytics plugins, training, etc.
 1. Design and launch mentorship program.
+1. ~~Set up Travis CI~~
 
 ## v0.3
 
