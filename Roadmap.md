@@ -9,7 +9,6 @@
 
 **Shipping June 1, 2016**
 
-1. Refactor handlers.json into core package to enable initRoutes for plugins in testing.
 1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
 1. Write several "core" Abot plugins covering common use cases: ~~weather~~, stocks, restaurant recommendations, reminders, shopping lists
 1. Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.
@@ -31,6 +30,7 @@
 1. Design and launch mentorship program.
 1. Improve styling of default Abot front-end
 1. ~~Set up Travis CI~~
+1. ~~Refactor handlers.json into core package to enable initRoutes for plugins in testing.~~
 
 ### v0.3.0
 
