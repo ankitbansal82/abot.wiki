@@ -2,6 +2,8 @@ Abot is an active project, and we're always open to contributions from the commu
 
 If you'd like to propose a new feature, please do that by bringing it up in the mailing group here: [Abot Discussion Mailing Group](https://groups.google.com/forum/#!forum/abot-discussion). If you'd like to contribute, please feel free to fork the project and create a Pull Request.
 
+If you're interested in contributing but would like a little help getting started, consider joining our [Mentorship Program](https://groups.google.com/forum/#!topic/abot-discussion/TJiWlp8llRs).
+
 If you've found a security flaw, please email the founder Evan directly at [admin@itsabot.org](mailto:admin@itsabot.org).
 
 ## Contribution Ideas
