@@ -155,8 +155,8 @@ Let's build a "Hello World" plugin, which will introduce you to the plugin API.
 First, let's create our plugin directory:
 
 ```bash
-$ mkdir -p $GOPATH/{{YOUR_GITHUB_USERNAME}}/abot_hello
-$ cd $GOPATH/{{YOUR_GITHUB_USERNAME}}/abot_hello
+$ mkdir -p $GOPATH/src/github.com/{{YOUR_GITHUB_USERNAME}}/abot_hello
+$ cd $GOPATH/src/github.com{{YOUR_GITHUB_USERNAME}}/abot_hello
 ```
 
 Now let's take a look at the contents of a simple plugin. You should download
@@ -170,7 +170,7 @@ as its introduced and used.
 
 At this point, you've downloaded the complete Hello World plugin from above
 ([abot_hello.go](http://pastebin.com/raw/zPY2sTuT)) and saved it to
-`$GOPATH/{{YOUR_USERNAME}}/abot_hello`.
+`$GOPATH/src/github.com{{YOUR_GITHUB_USERNAME}}/abot_hello`.
 
 Let's create a simple `plugin.json` file for Abot according to the [plugin.json
 spec](https://github.com/itsabot/abot/wiki/plugin.json-Spec):
@@ -209,12 +209,13 @@ your Abot folder, edit `plugins.json` like so:
 {
 	"Dependencies": {
 		"github.com/itsabot/plugin_onboard": "*",
-		"github.com/{{YOUR_USERNAME}}/abot_hello": "*"
+		"github.com/{{YOUR_GITHUB_USERNAME}}/abot_hello": "*"
 	}
 }
 ```
 
-Now we'll fetch our plugin from Github and run it. From your terminal, type:
+Now we'll fetch our plugin from Github and run it. From your terminal in the
+Abot directory, type:
 
 ```bash
 $ abot plugin install && abot server
