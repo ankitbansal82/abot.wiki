@@ -34,7 +34,7 @@ This will delete your `/plugins` directory and rebuild it, fetching each plugin
 and installing them into your Abot. Now let's try testing out our change. With
 `abot server` running in one terminal, try the following:
 
-```bash
+```
 $ abot console +YOURPHONE
 > What's the weather in SF?
 It's 58 and cloudy in SF right now.
