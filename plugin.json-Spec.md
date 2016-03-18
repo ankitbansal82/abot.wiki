@@ -4,7 +4,7 @@ Plugins must include a plugin.json file that contains the following required and
 {
     "Name": "Unique Plugin Name",  **Required**
     "AbotVersions": ["0.1.0", "0.2.x"],
-    "Type": "action|admin|driver",
+    "Type": "{action,admin,driver}",
     "Icon": "relative/path/to/icon.{svg,png,jpg}"
 }
 ```
