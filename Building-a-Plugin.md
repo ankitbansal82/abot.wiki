@@ -79,7 +79,7 @@ func Run(in *dt.Msg) (string, error) {
 // a message for this user to a different plugin, this plugin's Run function
 // will be called the next it's triggered.  This Run/FollowUp design allows us
 // to reset a plugin's state when a user changes conversations.
-func FollowUp(in *dt.Msg, resp *string) error {
+func FollowUp(in *dt.Msg) (string, error) {
     return nil
 }
 ```
