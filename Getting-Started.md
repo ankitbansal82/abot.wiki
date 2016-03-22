@@ -191,7 +191,7 @@ import (
 
 	"github.com/itsabot/abot/shared/datatypes"
 	"github.com/itsabot/abot/shared/nlp"
-	"github.com/itsabot/abot/shared/pkg"
+	"github.com/itsabot/abot/shared/plugin"
 )
 
 var p *dt.Plugin
