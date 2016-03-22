@@ -44,16 +44,15 @@ Ensure you've installed Go and PostgreSQL is running, then open your terminal
 and type:
 
 ```bash
-$ mkdir -p $GOPATH/src/github.com/itsabot && cd $GOPATH/src/github.com/itsabot
-$ git clone git@github.com:itsabot/abot.git && cd abot
+$ go get github.com/itsabot/abot
+$ cd $GOPATH/src/github.com/itsabot/abot
 $ cmd/setup.sh
 $ abot server
 ```
 
-This will download Abot, set up your database, create an admin user, and
-install Abot with a user onboarding plugin. The port Abot runs on can be
-configured through the PORT environment variable in your ~/.bashrc or
-~/.bash_profile.
+This will download Abot, set up your database, and install it with a user
+onboarding plugin. The port Abot runs on can be configured through the PORT
+environment variable in your ~/.bashrc or ~/.bash_profile.
 
 
 ## Communicating with Abot
