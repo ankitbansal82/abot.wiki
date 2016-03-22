@@ -31,54 +31,21 @@ handlers and a state machine.
 
 ## Plugin setup
 
-Plugins are individual processes that run completely independently of Abot.
-This design allows your plugins to run on any server, or, with some minor
-modifications, enables you to host plugins that can be used by multiple Abots.
-
-Plugins communicate with Abot using RPC, which is an alternative to HTTP. We
-chose RPC because it:
-* Allows for faster (and therefore more scalable) communication between Abot and
-its plugins, since RPC has lower overhead than HTTP.
-* Enforces that plugins use Go since we use a Go-specific encoding called gob.
-When all plugins are written in the same language, using and building upon
-shared plugins is easier.
-* Ensures plugins all look similar to one another. It should be easy for someone
-who's written several plugins to look at another developer's plugin and
-instantly understand what's going on. Here the lack of flexibility in an RPC API
-is an advantage.
-
-Plugins all share the basic structure below. Wherever you see **{{Plugin}}**
-you should substitute your own plugin name in camel-case with the first letter
-in uppercase. In the case of **{{plugin}}** (with a lowercase 'p'), substitute
-your plugin name in camel-case with the first letter lowercase.
+Plugins all share the basic structure below. Be sure to replace {{pluginName}}
+and {{yourUsername}}.
 
 ```go
-plugin main
+package {{pluginName}}
 
-import "github.com/itsabot/abot/shared/log"
+import (
+    "log"
 
-type {{Plugin}} string
+    "github.com/itsabot/shared/plugin"
+)
 
-var p *pkg.Pkg
-var l *log.Logger
+var p *dt.Plugin
 
-const pkgName string = {{plugin}}
-
-func main() {
-    // Enable communication with Abot's core
-    var coreaddr string
-    flag.StringVar(&coreaddr, "coreaddr", "",
-        "Port used to communicate with Abot.")
-    flag.Parse()
-
-    // Ensure logs have the same format across all plugins
-    l = log.New(pkgName)
-    l.SetDebug(true)
-
-    // Randomize the seed in case we generate randomized answers (e.g. "hey" vs
-    // "hello")
-    rand.Seed(time.Now().UnixNano())
-
+func init() {
     // Abot should route messages to this plugin that contain any combination
     // of the below words. The stems of the words below are used, so you don't
     // need to include duplicates (e.g. there's no need to include both "stock"
@@ -88,25 +55,23 @@ func main() {
         Commands: []string{"find", "show"},
         Objects: []string{"stocks", "portfolio", "etf"},
     }
+	
+    // Tell Abot how this plugin will respond to new conversations and follow-up
+    // requests.
+    fns := &dt.PluginFns{Run: Run, FollowUp: FollowUp}
 
-    // Create the plugin setting its name, address, and trigger
+    // Create the plugin.
     var err error
-    p, err = pkg.NewPlugin(pkgName, coreaddr, trigger)
+    pluginPath := "github.com/{{yourUsername}}/{{pluginName}}"
+    p, err = plugin.New(pluginPath, trigger, fns)
     if err != nil {
-        l.Fatalln("building", err)
-    }
-
-    // Notify Abot that the plugin has booted and is listening for incoming
-    // user messages
-    {{plugin}} := new({{Plugin}})
-    if err = p.Register({{plugin}}); err != nil {
-        l.Fatalln("registering", err)
+        log.Fatalln("building", err)
     }
 }
 
 // Abot calls Run the first time a user interacts with a plugin
-func (t *{{Plugin}}) Run(in *dt.Msg, resp *string) error {
-    return t.FollowUp(in, resp)
+func Run(in *dt.Msg) (string, error) {
+    return FollowUp(in)
 }
 
 // Abot calls FollowUp every subsequent time a user interacts with the plugin
@@ -114,16 +79,14 @@ func (t *{{Plugin}}) Run(in *dt.Msg, resp *string) error {
 // a message for this user to a different plugin, this plugin's Run function
 // will be called the next it's triggered.  This Run/FollowUp design allows us
 // to reset a plugin's state when a user changes conversations.
-func (t *{{Plugin}}) FollowUp(in *dt.Msg, resp *string) error {
+func FollowUp(in *dt.Msg, resp *string) error {
     return nil
 }
 ```
 
-Currently plugins must be open-source and available on Github to be pulled in
-by the plugin manager from your plugins.json file. We intend to support
-additional hosting services as well as local plugins and closed-source plugin
-binaries, but that's still on our roadmap. If you'd like to see that support
-added soon, we encourage you to contribute!
+Plugins can be hosted anywhere. Simply ensure that pluginPath above uses the
+plugin's full path relative to `$GOPATH/src`.
+
 
 ## Vocab handler
 
@@ -142,11 +105,11 @@ same plugin setup as before, showing only the lines that changed and the lines
 immediately before them to provide some context as to where these new lines go.
 
 ```go
-func main() {
+func init() {
     ...
     p, err = pkg.NewPlugin(...)
     if err != nil {
-        l.Fatalln("building", err)
+        log.Fatalln("building", err)
     }
 
     // Add vocab handlers to the plugin
@@ -169,17 +132,16 @@ func main() {
     ...
 }
 
-func (t *{{Plugin}}) FollowUp(in *dt.Msg, resp *string) error {
-    *resp = p.Vocab.HandleKeywords(in)
-    return nil
+func FollowUp(in *dt.Msg) (string, error) {
+    return p.Vocab.HandleKeywords(in), nil
 }
 
 // This function will run whenever a user says "find stocks" or "find ETFs".
 // In this case we expect a ticker symbol, e.g. "GOOG" or "AAPL", but the below
 // implementation could easily be extended to remove that requirement.
-func kwFindStocks(in *dt.Msg, _ int) (resp string) {
-    // Perform some lookup. We'll leave the implementation of this
-    // as an exercise to reader.
+func kwFindStocks(in *dt.Msg) (resp string) {
+    // Perform some lookup. We'll leave the implementation of this as an
+    // exercise to reader.
     var s *stock.Stock
     for _, obj := range in.StructuredInput.Objects {
         // Ticker symbols can be at most 5 letters long
@@ -197,15 +159,17 @@ func kwFindStocks(in *dt.Msg, _ int) (resp string) {
     return s.Name + " is trading at " + s.Price
 }
 
-// This function will run whenever a user says "show stocks" or "show portfolio".
-// Real plugins should use more comprehensive triggers that contain more words.
-func kwShowPortfolio(in dt.Msg, _ int) string {
+// This function will run whenever a user says "show stocks" or "show
+// portfolio". Real plugins should use more comprehensive triggers that contain
+// more words.
+func kwShowPortfolio(in dt.Msg) string {
     // Look up stocks here, again left as exercise to the reader
     s := stock.GetPortfolioForUser(in.User)
     return fmt.Sprintf("Your portfolio is doing %s, having moved %.2f today",
         s.Status, s.Movement)
 }
 ```
+
 
 ## State machine
 
@@ -232,40 +196,23 @@ side-by-side (and often do) within a plugin, but for brevity we will show a
 plugin that's been set up with an added state machine but no keyword handler.
 
 ```go
-var db *sqlx.DB
-
-func main() {
-    ...
-    rand.Seed(time.Now().UnixNano())
-
-    var err error
-    db, err = pkg.ConnectDB()
-    if err != nil {
-        l.Fatalln(err)
-    }
-    ...
-}
-
-func (t *{{Plugin}}) Run(in *dt.Msg, resp *string) error {
+func Run(in *dt.Msg) (string, error) {
     sm := bootStateMachine(in)
     sm.Reset(in)
-    return t.FollowUp(in, resp)
+    return FollowUp(in)
 }
 
-func (t *{{Plugin}}) FollowUp(in *dt.Msg, resp *string) error {
+func FollowUp(in *dt.Msg) (string, error) {
     sm := bootStateMachine(in)
-    *resp = sm.Next(in)
-    return nil
+    return sm.Next(in), nil
 }
 
 func bootStateMachine(in *dt.Msg) *dt.StateMachine {
-    sm.NewStateMachine(pkgName)
-    sm.SetDBConn(db)
-    sm.SetLogger(l)
+    sm.NewStateMachine(p)
     sm.LoadState(in)
 
-    // This can be used to clear out any additional memories from Abot
-    // between runs.
+    // This can be used to clear out any additional memories from Abot between
+    // runs.
     sm.SetOnReset(func(in *dt.Msg) {
         sm.SetMemory(in, "stock_selection", "")
         sm.SetMemory(in, "share_count", "")
@@ -306,6 +253,7 @@ func bootStateMachine(in *dt.Msg) *dt.StateMachine {
 }
 ```
 
+
 ### Saving and retrieving memories
 
 You saw a new API above called dt.Memory. This is a core component of Abot's
@@ -313,7 +261,10 @@ library because it enables Abot to recall past transactions and selections
 within and across plugins. It's a global key-value store, and it's shared
 across all plugins for each user. Therefore if one plugin sets a
 `shipping_address` for a particular user, another plugin can just confirm that
-the `shipping_address` is still valid.
+the `shipping_address` is still valid. Therefore plugins can pass messages to
+one another, enabling a Unix-like "piping" of output from one command to the
+next from smaller, composable, standalone pieces.
+
 
 ## Advanced state machine features
 
@@ -344,14 +295,15 @@ If set to true, the state machine will first check if the state is complete (in
 the above case, if Abot has any memory of "name." If it does, then this state is
 skipped entirely.
 
+
 ### Tasks
 
-Often you'll want to perform some pretty common task in Abot, like
-requesting a user's shipping address or payment information. Tasks make common
-requests easy. Simply add one of the predefined
-[request types](https://godoc.org/github.com/itsabot/abot/shared/task#Type) to
-your states, and Abot will request the information from the user without any
-further work on your part.
+Often you'll want to perform some pretty common task in Abot, like requesting a
+user's shipping address or payment information. Tasks make common requests
+easy. Simply add one of the predefined [request
+types](https://godoc.org/github.com/itsabot/abot/shared/task#Type) to your
+states, and Abot will request the information from the user without any further
+work on your part.
 
 Let's take a look at how it works.
 
@@ -374,15 +326,15 @@ Let's take a look at how it works.
 ```
 
 Note that the label we give our task (here "shipping_address") allows us to
-jump to that task as described in the section on
-[jumping to specific states](https://github.com/itsabot/abot/wiki/Building-a-Plugin#jumping-to-specific-states).
-Finally you can see by
-[the documentation for task.New()](https://godoc.org/github.com/itsabot/abot/shared/task#New)
-that it's just returning
-another predefined []dt.State{}, one designed to do whatever task needs doing.
-Have a great idea for a task?
-[Suggest we build it](https://groups.google.com/forum/#!forum/abot-discussion),
-or [contribute one yourself!](https://github.com/itsabot/abot/wiki/How-to-Contribute)
+jump to that task as described in the section on [jumping to specific
+states](https://github.com/itsabot/abot/wiki/Building-a-Plugin#jumping-to-specific-states).
+Finally you can see by [the documentation for
+task.New()](https://godoc.org/github.com/itsabot/abot/shared/task#New) that
+it's just returning another predefined []dt.State{}, one designed to do
+whatever task needs doing.  Have a great idea for a task?  [Suggest we build
+it](https://groups.google.com/forum/#!forum/abot-discussion), or [contribute
+one yourself!](https://github.com/itsabot/abot/wiki/How-to-Contribute)
+
 
 ### Branching conversations
 
@@ -458,18 +410,18 @@ var buySofa = []dt.State{
 
 // Run will retrieve and reset our state machine before passing it to FollowUp.
 // Nothing unusual here.
-func (t *Settings) Run(in *dt.Msg, resp *string) error {
+func Run(in *dt.Msg) (string, error) {
 	sm := bootStateMachine(in)
 	sm.Reset(in)
-	return FollowUp(in, resp)
+	return FollowUp(in)
 }
 
 // FollowUp here will handle keywords, then if none of the keywords match, it
 // will pass the user's input to the state machine. The state machine will set
 // the conversation branch based on the "pickedProduct" in memory.
-func (t *Settings) FollowUp(in *dt.Msg, resp *string) error {
-	*resp = p.Vocab.HandleKeywords(in)
-	if len(*resp) > 0 {
+func FollowUp(in *dt.Msg) (string, error) {
+	resp := p.Vocab.HandleKeywords(in)
+	if len(resp) > 0 {
 		return nil
 	}
 	sm := bootStateMachine(in)
@@ -485,21 +437,19 @@ func (t *Settings) FollowUp(in *dt.Msg, resp *string) error {
 		l.Debug("could not recognize state", state)
 		sm.SetStates(start)
 	}
-	*resp = sm.Next(in)
-	return nil
+	return sm.Next(in), nil
 }
 
 // bootStateMachine is a shortcut that prevents us from repeating the code in
 // two places.
 func bootStateMachine(in *dt.Msg) *dt.StateMachine {
-	sm := dt.NewStateMachine(pkgName)
-	sm.SetDBConn(db)
-	sm.SetLogger(l)
+	sm := dt.NewStateMachine(p)
 	sm.LoadState(in)
 	return sm
 }
 
 ```
+
 
 ### Jumping to specific states
 
@@ -538,6 +488,7 @@ selection to checkout if and only if that user has items in his or her cart.
 	OnInput: func(in *dt.Msg) {
 		// Authorize user and confirm payment
 		if () {
+			...
 		}
 	},
 	Complete: func(in *dt.Msg) (bool, string) {
@@ -579,30 +530,33 @@ sm.SetOnReset(func(in *dt.Msg) {
 })
 ```
 
+
 ### Combining state machines with vocab handlers
 
 Using a state machine with a vocab handler is simple. For pretty natural
 behavior for users, implement the following pattern:
 
 ```go
-func (t *Purchase) Run(in *dt.Msg, resp *string) error {
+func Run(in *dt.Msg) (string, error) {
 	sm.Reset(in)
-	return t.FollowUp(in, resp)
+	return t.FollowUp(in)
 }
 
-func (t *Purchase) FollowUp(in *dt.Msg, resp *string) error {
-	*resp = p.Vocab.HandleKeywords(in)
+func FollowUp(in *dt.Msg) (string, error) {
+	resp := p.Vocab.HandleKeywords(in)
+
 	// If the response from our keyword handler is empty, we'll attempt to
 	// get a response from the state machine. If the keyword handler
 	// returned a sentence (meaning it worked), we'll pass that back to the
 	// user without touching the state machine on that request. This enables
 	// you to e.g. allow a user to jump straight to checkout.
-	if len(*resp) == 0 {
-		*resp = sm.Next(in)
+	if len(resp) == 0 {
+		resp = sm.Next(in)
 	}
-	return nil
+	return resp, nil
 }
 ```
+
 
 ## Plugin design
 
@@ -611,6 +565,7 @@ func (t *Purchase) FollowUp(in *dt.Msg, resp *string) error {
 Plugins must have unique names which are enforced by itsabot.org. Names and
 other plugin customizations are defined in the
 [plugin.json spec](https://github.com/itsabot/abot/wiki/plugin.json-Spec).
+
 
 ### Handling errors
 
