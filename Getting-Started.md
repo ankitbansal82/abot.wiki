@@ -249,7 +249,7 @@ func init() {
 // we simply reset the state of the state machine and pass it on to FollowUp().
 func Run(in *dt.Msg) (string, error) {
 	sm.Reset(in)
-	return t.FollowUp(in, resp)
+	return FollowUp(in, resp)
 }
 
 // FollowUp is called as the user continues to message the package after the
