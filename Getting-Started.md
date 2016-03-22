@@ -373,7 +373,7 @@ before. We'll want to add this line to our `plugins.json`:
 ```
 
 By adding that import statement, `itsabot/twilio` will automatically add a
-special `POST /twilio` route to Abot.
+special `POST /twilio` route to Abot when we run `abot plugin install`.
 
 Let's also make sure that Twilio knows how to communicate with our app.
 Configure your Twilio account to POST to that route every time Twilio receives
