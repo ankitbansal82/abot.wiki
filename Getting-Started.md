@@ -274,8 +274,8 @@ at http://localhost:4200):
 
 ```bash
 $ abot console +13105555555
-> Hello
-Hi there. :)
+> Say hi
+Hello World!
 ```
 
 Abot just routed your message to the plugin based on the trigger defined in our
