@@ -50,9 +50,9 @@ $ cmd/setup.sh
 $ abot server
 ```
 
-This will download Abot, set up your database, and install it with a user
-onboarding plugin. The port Abot runs on can be configured through the PORT
-environment variable in your ~/.bashrc or ~/.bash_profile.
+This will download Abot, set up your database, and install a user onboarding
+plugin. The port Abot runs on can be configured through the PORT environment
+variable in your ~/.bashrc or ~/.bash_profile.
 
 
 ## Communicating with Abot
