@@ -367,7 +367,7 @@ before. We'll want to add this line to our `plugins.json`:
     "Dependencies": {
         "github.com/itsabot/plugin_onboard": "*",
         "github.com/itsabot/plugin_weather": "*",
-	"github.com/itsabot/twilio": "*"
+        "github.com/itsabot/twilio": "*"
     }
 }
 ```
