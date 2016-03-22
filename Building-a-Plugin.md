@@ -107,7 +107,7 @@ immediately before them to provide some context as to where these new lines go.
 ```go
 func init() {
     ...
-    p, err = pkg.NewPlugin(...)
+    p, err = plugin.New(...)
     if err != nil {
         log.Fatalln("building", err)
     }
