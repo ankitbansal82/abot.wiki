@@ -216,7 +216,7 @@ func init() {
 	// Create the package, setting it up to communicate with Abot through
 	// the functions we specified.
 	var err error
-	p, err = pkg.NewPackage("github.com/itsabot/plugin_hello", trigger, fns)
+	p, err = plugin.New("github.com/itsabot/plugin_hello", trigger, fns)
 	if err != nil {
 		log.Fatalln("building", err)
 	}
