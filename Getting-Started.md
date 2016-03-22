@@ -62,13 +62,15 @@ To communicate with Abot locally, talk to her using `abot console`. But to
 communicate with Abot, we'll first need to sign up. Go to http://localhost:4200
 and click `Sign up` in the header. Fill in appropriate information, and
 remember the phone number you use (which should be in the format of
-`+13105555555` -- no spaces with a leading +1). In another terminal (ensure
+`+13105555555` -- no spaces with a leading +1).
+
+After you've created a user account, in another terminal (ensure
 `abot server` is still running), type:
 
 ```bash
 $ abot console +13105555555
 > Hi
-**Hi there. :)**
+Hi there. :)
 ```
 
 Replace the phone number above with the number you used for Sign Up to connect
@@ -119,8 +121,7 @@ goes from User -> Abot -> Plugin -> Abot -> User.
 
 ## Installing plugins
 
-Plugins are tiny executable servers written in Go. When Abot boots, it starts
-every plugin listed in your `plugins.json` file.
+When Abot boots, it starts every plugin listed in your `plugins.json` file.
 
 Open up `plugins.json` in your text editor of choice, and add to the
 Dependencies, so it looks like:
@@ -145,85 +146,133 @@ Success!
 $ abot server
 ```
 
+And from another terminal:
+
+```bash
+$ abot c +13105555555
+> What's the weather like in LA?
+It's 72 and sunny in LA.
+```
+
 
 ## Your first plugin
 
 Abot provides all the tools you need to quickly and easily write these plugins
 through its shared library, which we'll learn about below.
 
-Let's build a "Hello World" plugin, which will introduce you to the plugin API.
-First, let's create our plugin directory:
+Let's take a look at a "Hello World" plugin, which will introduce you to the
+plugin API. Let's download the plugin by adding it to our `plugins.json` and
+installing it like so:
 
-```bash
-$ mkdir -p $GOPATH/src/github.com/{{YOUR_GITHUB_USERNAME}}/abot_hello
-$ cd $GOPATH/src/github.com{{YOUR_GITHUB_USERNAME}}/abot_hello
 ```
-
-Now let's take a look at the contents of a simple plugin. You should download
-and copy this working version and save it to
-plugins/abot_hello/[abot_hello.go](http://pastebin.com/raw/zPY2sTuT). Be sure
-to read through the comments in the file, as the comments will explain the API
-as its introduced and used.
-
-
-### Plugin Setup
-
-At this point, you've downloaded the complete Hello World plugin from above
-([abot_hello.go](http://pastebin.com/raw/zPY2sTuT)) and saved it to
-`$GOPATH/src/github.com{{YOUR_GITHUB_USERNAME}}/abot_hello`.
-
-Let's create a simple `plugin.json` file for Abot according to the [plugin.json
-spec](https://github.com/itsabot/abot/wiki/plugin.json-Spec):
-
-```json
+$ tail $GOPATH/src/github.com/itsabot/abot/plugins.json
 {
-    "Name": "HelloAbot"
-}
-```
-
-Note that the name must be globally unique among all plugins, so be sure to
-change the name above to something unique.
-
-Finally let's lock our dependencies, so we can reproduce builds. Run the
-following:
-
-```bash
-$ glock save github.com/{{YOUR_USERNAME}}/abot_hello
-```
-
-That should create a `GLOCKFILE`, which we'll commit to git. First go to
-https://github.com and create a new public repo for our plugin.
-The name should match the folder we've created so far: `abot_hello`.
-
-```bash
-$ git add . && git commit -m "Initial commit"
-$ git remote origin add git@github.com:{{YOUR_USERNAME}}/abot_hello.git
-$ git push origin -u master
-```
-
-Now let's ensure that Abot knows about the new plugin by adding it to the
-plugins.json file in your Abot folder. After you change directory back into
-your Abot folder, edit `plugins.json` like so:
-
-```json
-{
+	...
 	"Dependencies": {
 		"github.com/itsabot/plugin_onboard": "*",
-		"github.com/{{YOUR_GITHUB_USERNAME}}/abot_hello": "*"
+		"github.com/itsabot/plugin_hello": "*"
 	}
+}
+
+$ abot plugin install
+Fetching 2 plugins...
+Installing plugins...
+Success!
+```
+
+Now let's take a look at the contents of the plugin. Pay close attention to the
+inline comments, which explain each piece of the plugin API as its introduced.
+
+```go
+// AbotHello responds to "Say something" with "Hello World".
+package main
+
+import (
+	"log"
+
+	"github.com/itsabot/abot/shared/datatypes"
+	"itsabot.org/abot/shared/nlp"
+	"itsabot.org/abot/shared/pkg"
+)
+
+var p *dt.Plugin
+var sm *dt.StateMachine
+
+func init() {
+	// When Abot receives a message, it'll route the message to the correct
+	// package. Doing that requires a trigger, which tells Abot to send the
+	// response to this package when Commands include "say" and Objects
+	// include "something", "hello", etc. Case should always be lowercase,
+	// and the words will be stemmed automatically, so there's no need to
+	// include variations like "cat" and "cats".
+	trigger := &nlp.StructuredInput{
+		Commands: []string{"say"},
+		Objects:  []string{"something", "hello", "hi"},
+	}
+
+	// Tell Abot how we'll respond to first messages and follow up messages
+	// from a user in a conversation by specifying Run and FollowUp
+	// functions.
+	fns := &dt.PluginFns{Run: Run, FollowUp: FollowUp}
+
+	// Create the package, setting it up to communicate with Abot through
+	// the functions we specified.
+	var err error
+	p, err = pkg.NewPackage("github.com/itsabot/plugin_hello", trigger, fns)
+	if err != nil {
+		log.Fatalln("building", err)
+	}
+
+	// Abot includes a state machine designed to have conversations. This
+	// is the simplest possible example, but we'll cover more advanced
+	// cases with branching conversations, conditional next states, memory,
+	// jumps and more in other guides.
+	//
+	// For more information on state machines in general, see:
+	// https://en.wikipedia.org/wiki/Finite-state_machine
+	sm = dt.NewStateMachine(p)
+	sm.SetStates(
+		[]dt.State{
+			{
+				OnEntry: func(in *dt.Msg) string {
+					return "Hello world!"
+				},
+				OnInput: func(in *dt.Msg) {
+				},
+				Complete: func(in *dt.Msg) (bool, string) {
+					return true, ""
+				},
+			},
+		},
+	)
+}
+
+// Run is called when the user first enters the package in a conversation. Here
+// we simply reset the state of the state machine and pass it on to FollowUp().
+func Run(in *dt.Msg) (string, error) {
+	sm.Reset(in)
+	return t.FollowUp(in, resp)
+}
+
+// FollowUp is called as the user continues to message the package after the
+// user's first message. Here we tell the state machine to move to the next
+// available state and return the response from that move--since there's only
+// one state, it will always be "Hello world!" from the OnEntry function.
+func FollowUp(in *dt.Msg) (string, error) {
+	return sm.Next(in), nil
 }
 ```
 
-Now we'll fetch our plugin from Github and run it. From your terminal in the
-Abot directory, type:
+You can find and edit this file at
+`$GOPATH/src/github.com/itsabot/plugin_hello`. To build your own plugins and
+extend what Abot can do, please read the [Building a
+Plugin](https://github.com/itsabot/abot/wiki/Building-a-Plugin) guide.
 
-```bash
-$ abot plugin install && abot server
-```
 
-You should see Abot boot with a line or two mentioning our new plugin,
-abot_hello. Let's test it out. Open another terminal while `abot server` is
-still running, and type:
+You should see Abot boot with a line or two mentioning our new plugin, Hello
+World. Let's test it out. Open another terminal while `abot server` is still
+running, and type (using the same phone number with which you used to sign up
+at http://localhost:4200):
 
 ```bash
 $ abot console +13105555555
@@ -234,8 +283,7 @@ Hi there. :)
 Abot just routed your message to the plugin based on the trigger defined in our
 abot_hello.go. The state machine told it to respond with "Hello World!" when it
 entered its first state, and since there were no other states, that state is
-replayed every time a new message matching abot_hello.go's trigger is sent to
-Abot.
+replayed every time a new message matching our trigger is sent to Abot.
 
 
 ## Deploying your Abot
@@ -272,12 +320,12 @@ Once you see the *Congratulations* screen, let's try communicating with our
 Abot. Sign up for an account using the web interface, then:
 
 ```bash
-$ abot console yourapp.herokuapp.com +yourphone
+$ abot console https://yourapp.herokuapp.com +yourphone
 > Hi
 Hello there!
 ```
 
-Replace **yourapp** and **yourphone** with the appropriate values, then you
+Replace **yourapp** and **yourphone** with the appropriate values, and you
 should see Abot respond to your message!
 
 
@@ -313,15 +361,17 @@ TWILIO_AUTH_TOKEN=REPLACE \
 TWILIO_PHONE=REPLACE
 ```
 
-Now we'll add the Twilio driver. Since it implements an interface in the same
-way that `database/sql` does, adding Twilio support is just like adding Postgres
-support. We'll want to add this line to our imports in abot.go.
+Now we'll add the Twilio driver, exactly like we added our Hello World plugin
+before. We'll want to add this line to our `plugins.json`:
 
-```go
-import (
-	// many other imports
-	_ "github.com/itsabot/twilio" // Use Twilio for SMS
-)
+```json
+{
+    "Dependencies": {
+        "github.com/itsabot/plugin_onboard": "*",
+        "github.com/itsabot/plugin_weather": "*",
+	"github.com/itsabot/twilio": "*"
+    }
+}
 ```
 
 By adding that import statement, `itsabot/twilio` will automatically add a
@@ -331,9 +381,7 @@ Let's also make sure that Twilio knows how to communicate with our app.
 Configure your Twilio account to POST to that route every time Twilio receives
 a message. To do that, go to
 https://www.twilio.com/user/account/messaging/phone-numbers and modify
-**Request URL** to be `your-url.com/twilio` set to HTTP POST. If you don't have
-a URL yet, don't worry; we'll get you one in the next step, Deploying your
-Abot.
+**Request URL** to be `your-url.com/twilio` set to HTTP POST.
 
 
 ## Testing out Abot
