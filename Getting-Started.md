@@ -190,8 +190,8 @@ import (
 	"log"
 
 	"github.com/itsabot/abot/shared/datatypes"
-	"itsabot.org/abot/shared/nlp"
-	"itsabot.org/abot/shared/pkg"
+	"github.com/itsabot/abot/shared/nlp"
+	"github.com/itsabot/abot/shared/pkg"
 )
 
 var p *dt.Plugin
