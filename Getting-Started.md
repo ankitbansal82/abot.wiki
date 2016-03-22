@@ -183,8 +183,8 @@ Now let's take a look at the contents of the plugin. Pay close attention to the
 inline comments, which explain each piece of the plugin API as its introduced.
 
 ```go
-// AbotHello responds to "Say something" with "Hello World".
-package main
+// Package hello responds to "Say something" with "Hello World".
+package hello
 
 import (
 	"log"
@@ -210,8 +210,7 @@ func init() {
 	}
 
 	// Tell Abot how we'll respond to first messages and follow up messages
-	// from a user in a conversation by specifying Run and FollowUp
-	// functions.
+	// from a user in a conversation.
 	fns := &dt.PluginFns{Run: Run, FollowUp: FollowUp}
 
 	// Create the package, setting it up to communicate with Abot through
