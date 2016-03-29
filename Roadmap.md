@@ -11,15 +11,12 @@
 
 1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
 1. Write several "core" Abot plugins covering common use cases: ~~weather~~, stocks, restaurant recommendations, reminders, shopping lists, sports scores
-    * Extend core to support additional use cases for these plugins, e.g. scheduled tasks
-1. Switch from Echo to httprouter
 1. Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.
 1. Design automated plugin install and removal processes similar to but more effective than Wordpress
 1. Enforce code standards, successful compilation for plugins indexed on itsabot.org
 1. Support additional communication methods: email, web, voice
 1. Write plugins for lightweight performance monitoring, usage analytics, and error tracking with notifications
 1. Distribute and share training efforts of the Abot community with opt-in centralized training
-1. Support plugins hosted off github
 1. Complete training plugin
     * Build output logs of all actions performed within the training interface to be consumed by a neural network
     * Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
@@ -33,6 +30,9 @@
 1. ~~Build in support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, etc.~~
 1. ~~Set up Travis CI~~
 1. ~~Refactor handlers.json into core package to enable initRoutes for plugins in testing.~~
+1. ~~Support plugins hosted off github~~
+1. ~~Switch from Echo to httprouter~~
+1. ~~Extend core to support additional use cases for these plugins, e.g. scheduled tasks~~
 
 ### v0.3.0
 
