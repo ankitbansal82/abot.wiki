@@ -24,17 +24,28 @@ TWILIO_AUTH_TOKEN=REPLACE \
 TWILIO_PHONE=REPLACE
 ```
 
-Now we'll add the Twilio driver. Since it implements an interface in the same way that database/sql does, adding Twilio support is just like adding Postgres support. We'll want to add this line to our imports in abot.go.
+Now we'll add the Twilio driver. Since we've written a plugin for Twilio like any other, you can simply add it to your plugins.json like so:
 
-```go
-// abot.go
-import (
-    // many other imports
-    _ "github.com/itsabot/twilio" // Use Twilio for SMS
-)
+```json
+{
+    "Name": "abot",
+    "Version": "0.1.0",
+    "Dependencies": {
+        "github.com/itsabot/plugin_onboard": "*",
+        "github.com/itsabot/twilio": "*"
+    }
+}
 ```
 
-By adding that import statement, itsabot/twilio will automatically add a special POST /twilio route to Abot.
+Then from your terminal run:
+
+```
+$ abot plugin install
+Installing 2 plugins...
+Success!
+```
+
+The Twilio driver will automatically add a special POST /twilio route to Abot.
 
 Let's also make sure that Twilio knows how to communicate with our app. Configure your Twilio account to POST to that route every time Twilio receives a message. To do that, go to (https://www.twilio.com/user/account/messaging/phone-numbers) and modify Request URL to be your-url.com/twilio set to HTTP POST. If you don't have a URL yet, learn how to [deploy your Abot](https://github.com/itsabot/abot/wiki/Getting-Started#deploying-your-abot).
 
