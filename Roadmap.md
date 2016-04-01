@@ -9,30 +9,54 @@
 
 **Shipping June 1, 2016**
 
-1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
-1. Write several "core" Abot plugins covering common use cases: ~~weather~~, stocks, restaurant recommendations, reminders, shopping lists, sports scores
-1. Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.
-1. Design automated plugin install and removal processes similar to but more effective than Wordpress
-1. Enforce code standards, successful compilation for plugins indexed on itsabot.org
-1. Support additional communication methods: email, web, voice
-1. Write plugins for lightweight performance monitoring, usage analytics, and error tracking with notifications
-1. Distribute and share training efforts of the Abot community with opt-in centralized training
-1. Complete training plugin
+Plugins:
+
+1. ~~Weather~~
+1. Stocks, price movement updates
+1. Restaurant recommendations
+1. Reminders
+1. Shopping lists
+1. Sports scores, game updates
+1. Admin: performance monitoring
+1. Admin: usage analytics
+1. Admin: error tracking with notifications
+1. Admin: human-aided training plugin
     * Build output logs of all actions performed within the training interface to be consumed by a neural network
     * Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
     * Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
+    * Distribute and share training efforts of the Abot community with opt-in centralized training
+1. Driver: email
+1. Driver: voice
+
+Front-end:
+
+1. Abot website integration (JavaScript plugin to easily enable inline chat with Abot on the web)
+1. Improve styling of default Abot front-end
+
+Devops:
+
+1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
+1. Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.
+    * Run automated tests on plugins prior to indexing them for search on itsabot.org
+    * Ensure plugin.json exists and is valid
+    * Ensure that the plugin compiles, passes all tests, and has no warnings in `go vet`
+    * Mark any plugins using outdated APIs
+1. ~~Set up Travis CI~~
+
+Core:
+
 1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
 1. Add plugin search and installation to Abot itself.
-1. Run automated tests on plugins prior to indexing them for search on itsabot.org. Ensure plugin.json exists and is valid, that the plugin uses a GLOCKFILE, and that the plugin compiles.
-1. Add a deploy command to Abot, `abot deploy`
-1. Design and launch mentorship program.
-1. Improve styling of default Abot front-end
-1. ~~Build in support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, etc.~~
-1. ~~Set up Travis CI~~
+1. ~~Build support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, etc.~~
 1. ~~Refactor handlers.json into core package to enable initRoutes for plugins in testing.~~
 1. ~~Support plugins hosted off github~~
 1. ~~Switch from Echo to httprouter~~
 1. ~~Extend core to support additional use cases for these plugins, e.g. scheduled tasks~~
+
+Community:
+
+1. Design and launch mentorship program.
+
 
 ### v0.3.0
 
@@ -52,7 +76,7 @@
 **Shipping December 1, 2016**
 
 1. Offer simple deployment and hosting options for Abots with pre-configured defaults
-1. Provide automatic upgrades and plugin installs through hosting solution with generated tests
+1. Provide automatic upgrades and one-click plugin installs through hosting solution with generated tests
 1. Support pre-compiled, binary (closed-source) plugins
 1. Build an online storefront at itsabot.org that allows charging for closed-source plugins on a monthly basis (similar to Heroku)
 1. Build additional interfaces to make it easy to perform common tasks across multiple services using an API similar to Go's SQL drivers. Services could include ordering a car, having a courier make a delivery, etc.
