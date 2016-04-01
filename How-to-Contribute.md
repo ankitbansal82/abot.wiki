@@ -4,6 +4,8 @@ If you'd like to propose a new feature, please do that by bringing it up in the 
 
 If you're interested in contributing but would like a little help getting started, consider joining our [Mentorship Program](https://groups.google.com/forum/#!topic/abot-discussion/TJiWlp8llRs).
 
+Issue labels can help you find things to work on as well. Look for "good first bug" or "mentor bug" as great places to get started. Feel free to comment on any mentor bug issue, and we'll have someone walk you through your first bugfix and contribution.
+
 If you've found a security flaw, please email the founder Evan directly at [admin@itsabot.org](mailto:admin@itsabot.org).
 
 ## Contribution Ideas
