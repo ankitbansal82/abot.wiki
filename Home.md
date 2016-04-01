@@ -25,4 +25,6 @@ Looking for something to contribute? Check out our list of ideas in the [How to 
 
 If you'd like to propose a new feature, please do that by bringing it up in the mailing group here: [Abot Discussion Mailing Group](https://groups.google.com/forum/#!forum/abot-discussion). If you'd like to contribute, please feel free to fork the project and create a Pull Request.
 
+Issue labels can help you find things to work on as well. Look for "good first bug" or "mentor bug" as great places to get started. Feel free to comment on any mentor bug issue, and we'll have someone walk you through your first bugfix and contribution.
+
 If you've found a security flaw, please email the founder Evan directly at [admin@itsabot.org](mailto:admin@itsabot.org).
