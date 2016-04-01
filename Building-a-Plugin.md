@@ -558,6 +558,43 @@ func FollowUp(in *dt.Msg) (string, error) {
 ```
 
 
+## Plugin Events
+
+Plugins can register to listen for events in Abot's core, such as a new message
+being received, processed, or sent. By listening to events, plugins can even
+modify messages on the fly before a message is routed to the plugin that will
+ultimately handle the response. Think of it like Middleware for a router. Abot
+will notify all listening plugins when an event occurs in its core, regardless
+of which plugin is ultimately triggered. This enables plugins to support
+features like analytics.
+
+To listen for plugin events, modify your plugin as follows:
+
+```go
+p, err = plugin.New("your/plugin/path", triggers, fns)
+if err != nil {
+	log.Fatal(err)
+}
+p.Events.PostReceive = func(cmd *string) {
+	// We can see each user's message from any plugin.
+	p.Log.Info("post receive", *cmd)
+
+	// We can even modify the user's message.
+	*cmd = fmt.Sprintf("Hi Abot! %s", *cmd)
+}
+p.Events.PostProcessing = func(in *Msg) {
+	p.Log.Infof("post processing: %+v\n", in)
+}
+p.Events.PostResponse = func(in *Msg, resp *string) {
+	p.Log.Infof("post response input: %+v\n", in)
+	p.Log.Infof("post response: %+v\n", *resp)
+
+	// And we can modify plugin output prior to sending it to users as well
+	*resp = fmt.Sprintf("Sure! %s", *resp)
+}
+```
+
+
 ## Plugin design
 
 ### Naming your plugin
