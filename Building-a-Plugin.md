@@ -577,6 +577,7 @@ p, err = plugin.New("your/plugin/path", triggers, fns)
 if err != nil {
 	log.Fatal(err)
 }
+
 p.Events.PostReceive = func(cmd *string) {
 	// We can see each user's message from any plugin.
 	p.Log.Info("post receive", *cmd)
@@ -584,9 +585,11 @@ p.Events.PostReceive = func(cmd *string) {
 	// We can even modify the user's message.
 	*cmd = fmt.Sprintf("Hi Abot! %s", *cmd)
 }
+
 p.Events.PostProcessing = func(in *Msg) {
 	p.Log.Infof("post processing: %+v\n", in)
 }
+
 p.Events.PostResponse = func(in *Msg, resp *string) {
 	p.Log.Infof("post response input: %+v\n", in)
 	p.Log.Infof("post response: %+v\n", *resp)
