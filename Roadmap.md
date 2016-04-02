@@ -5,11 +5,9 @@
 
 ## Upcoming
 
-### v0.2.0
+### v0.2.0 - Shipping June 1, 2016
 
-**Shipping June 1, 2016**
-
-Plugins:
+**Plugins:**
 
 1. ~~Weather~~
 1. Stocks, price movement updates
@@ -28,12 +26,12 @@ Plugins:
 1. Driver: email
 1. Driver: voice
 
-Front-end:
+**Front-end:**
 
 1. Abot website integration (JavaScript plugin to easily enable inline chat with Abot on the web)
 1. Improve styling of default Abot front-end
 
-Devops:
+**Devops:**
 
 1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
 1. Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.
@@ -44,7 +42,7 @@ Devops:
 1. Improve itsabot.org/plugins page
 1. ~~Set up Travis CI~~
 
-Core:
+**Core:**
 
 1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
 1. Add plugin search and installation to Abot itself.
@@ -54,14 +52,13 @@ Core:
 1. ~~Switch from Echo to httprouter~~
 1. ~~Extend core to support additional use cases for these plugins, e.g. scheduled tasks~~
 
-Community:
+**Community:**
 
 1. Design and launch mentorship program.
+1. Launch #abot IRC channel.
 
 
-### v0.3.0
-
-**Shipping August 1, 2016**
+### v0.3.0 - Shipping August 1, 2016
 
 1. Explore ways to make plugin development possible without editing code directly (visual editor, flow charts)
 1. Design and implement a user-preferences system enabling permanent global memory and learning over time across plugins
@@ -72,9 +69,7 @@ Community:
 1. Expand Structured Input/NER to find Times, Places, and People in addition to Commands and Objects.
 1. Handle multiple requests in the same message by detecting/splitting messages into multiple independent clauses
 
-### v1.0.0
-
-**Shipping December 1, 2016**
+### v1.0.0 - Shipping December 1, 2016
 
 1. Offer simple deployment and hosting options for Abots with pre-configured defaults
 1. Provide automatic upgrades and one-click plugin installs through hosting solution with generated tests
