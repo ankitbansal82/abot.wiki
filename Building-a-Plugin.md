@@ -592,7 +592,7 @@ p.Events.PostProcessing = func(in *Msg) {
 
 p.Events.PostResponse = func(in *Msg, resp *string) {
 	p.Log.Infof("post response input: %+v\n", in)
-	p.Log.Infof("post response: %+v\n", *resp)
+	p.Log.Infof("post response: %s\n", *resp)
 
 	// And we can modify plugin output prior to sending it to users as well
 	*resp = fmt.Sprintf("Sure! %s", *resp)
