@@ -41,6 +41,7 @@ Devops:
     * Ensure plugin.json exists and is valid
     * Ensure that the plugin compiles, passes all tests, and has no warnings in `go vet`
     * Mark any plugins using outdated APIs
+1. Improve itsabot.org/plugins page
 1. ~~Set up Travis CI~~
 
 Core:
