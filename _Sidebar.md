@@ -3,7 +3,8 @@
 * [Roadmap](https://github.com/itsabot/abot/wiki/Roadmap)
 
 ### Help
-* [Google Group](https://groups.google.com/forum/#!forum/abot-discussion)
+* [Mailing list](https://groups.google.com/forum/#!forum/abot-discussion)
+* [IRC channel](https://webchat.freenode.net/?channels=abot)
 
 ### Resources
 * [API Reference](https://godoc.org/github.com/itsabot/abot)
