@@ -66,16 +66,30 @@ remember the phone number you use (which should be in the format of
 After you've created a user account, in another terminal (ensure
 `abot server` is still running), type:
 
-```bash
+```
 $ abot console +13105555555
 > Hi
 Hi there. :)
 ```
 
 Replace the phone number above with the number you used for Sign Up to connect
-to the console.
+to the console. If you're running Abot on a remote server, you can also use the
+console to communicate remotely by passing in a web address or IP:
 
-You should see Abot's response! Abot won't do much at this point--we'll add
+```
+$ abot console https://your-abot-endpoint.com +13105555555
+> Hi
+Hi there. :)
+```
+
+You should see Abot's response! Alternatively, you can also communicate using
+curl.
+
+```
+$ curl -H "Content-Type: application/json" -X POST -d '{"CMD":"hi","FlexID":"+13105555555","FlexIDType":2}' http://localhost:4200
+```
+
+Abot won't do much at this point--we'll add
 plugins to add functionality. In the next 40 minutes, you'll learn how to
 customize these commands, integrate with SMS, and create your own.
 
