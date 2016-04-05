@@ -4,7 +4,7 @@
 
 ### Help
 * [Mailing list](https://groups.google.com/forum/#!forum/abot-discussion)
-* [IRC channel](https://webchat.freenode.net/?channels=abot)
+* [IRC channel](https://webchat.freenode.net/?channels=abot-dev)
 
 ### Resources
 * [API Reference](https://godoc.org/github.com/itsabot/abot)
