@@ -26,23 +26,23 @@
 **Devops:**
 
 1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
-1. Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.
-    * Run automated tests on plugins prior to indexing them for search on itsabot.org
-    * Ensure plugin.json exists and is valid
-    * Ensure that the plugin compiles, passes all tests, and has no warnings in `go vet`
-    * Mark any plugins using outdated APIs
-1. Improve itsabot.org/plugins page
+1. ~~Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.~~
+    * ~~Run automated tests on plugins prior to indexing them for search on itsabot.org~~
+    * ~~Ensure plugin.json exists and is valid~~
+    * ~~Ensure that the plugin compiles, passes all tests, and has no warnings in `go vet`~~
+    * ~~Mark any plugins using outdated APIs~~
+1. ~~Improve itsabot.org/plugins page~~
 1. ~~Set up Travis CI~~
 
 **Core:**
 
 1. Enable non-users to message Abot with onboarding only forced after completing a conversation.
-1. Add plugin search and installation to Abot itself.
 1. Admin: human-aided training plugin
     * Build output logs of all actions performed within the training interface to be consumed by a neural network
     * Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
     * Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
     * Distribute and share training efforts of the Abot community with opt-in centralized training
+1. ~~Add plugin search and installation to Abot itself.~~
 1. ~~Build support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, etc.~~
 1. ~~Refactor handlers.json into core package to enable initRoutes for plugins in testing.~~
 1. ~~Support plugins hosted off github~~
@@ -52,7 +52,7 @@
 **Community:**
 
 1. Design and launch mentorship program.
-1. Launch #abot IRC channel.
+1. Launch #abot-dev IRC channel.
 
 
 ### v0.3.0 - Shipping August 1, 2016
