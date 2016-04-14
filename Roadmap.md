@@ -41,6 +41,7 @@
     * Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
     * Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
     * Distribute and share training efforts of the Abot community with opt-in centralized training
+1. Fix Heroku deploys.
 1. ~~Enable non-users to message Abot with onboarding only forced after completing a conversation.~~
 1. ~~Add plugin search and installation to Abot itself.~~
 1. ~~Build support for plugins to register to listen to events: Post-Receive (message comes in), Post-Processing, etc.~~
