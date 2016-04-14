@@ -20,12 +20,12 @@
 
 **Front-end:**
 
-1. Abot website integration (JavaScript plugin to easily enable inline chat with Abot on the web)
-1. Improve styling of default Abot front-end
+1. [Abot website integration](https://github.com/DaleWebb/abot-widget) (JavaScript plugin to easily enable inline chat with Abot on the web)
+1. [Improve styling of default Abot front-end](https://github.com/itsabot/abot/issues/51)
 
 **Devops:**
 
-1. Write a one-line installer script in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
+1. [Write a one-line installer script](https://github.com/itsabot/abot/pull/47) in the form of `wget -O- https://www.itsabot.org/install.sh | sh`
 1. ~~Write automated tests, use continuous integration for Abot core as well as all plugins indexed on itsabot.org.~~
     * ~~Run automated tests on plugins prior to indexing them for search on itsabot.org~~
     * ~~Ensure plugin.json exists and is valid~~
