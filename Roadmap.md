@@ -52,7 +52,7 @@
 **Community:**
 
 1. Design and launch mentorship program.
-1. Launch #abot-dev IRC channel.
+1. ~~Launch #abot-dev IRC channel.~~
 
 
 ### v0.3.0 - Shipping August 1, 2016
