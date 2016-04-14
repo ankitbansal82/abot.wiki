@@ -22,8 +22,6 @@ One of the most impactful contributions to Abot is building a new plugin. Please
 * **Restaurant recommendations:** Recommend restaurants based on a person's location. "Can you find me a good Indian restaurant?"
     * Idea: Improve and customize recommendations over time with feedback from the user.
     * Idea: Allow for searching based on restaurant qualities: e.g. quiet, date spot, great bar, great for sports, etc.]
-* **User analytics:** Track user growth and interactions over time through an Admin Panel plugin.
-* **Performance monitoring:** Notify admins when anything goes wrong and provide a detailed stack and performance history in an admin plugin.
 
 Already working on a great new plugin or have an idea for one you'd love to use? Let the [mailing list](https://groups.google.com/forum/#!forum/abot-discussion) know, and we can provide support and feature your work for others!
 
