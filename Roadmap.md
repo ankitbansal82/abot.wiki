@@ -36,11 +36,9 @@
 
 **Core:**
 
-1. Admin: human-aided training plugin
-    * Build output logs of all actions performed within the training interface to be consumed by a neural network
-    * Design said neural network. Given some human input (e.g. "find someone to walk my dogs") output a log of actions to be performed
-    * Write an interpreter for those logs, running functions with the correct args/params (probably want tests on this as well)
-    * Distribute and share training efforts of the Abot community with opt-in centralized training
+1. Admin: Training interface
+    * Train Abot on the "Intent" of sentences
+    * Allow triggering of plugins and keyword handlers via Intent
 1. Fix Heroku deploys.
 1. ~~Enable non-users to message Abot with onboarding only forced after completing a conversation.~~
 1. ~~Add plugin search and installation to Abot itself.~~
@@ -66,6 +64,8 @@
 1. Evaluate ways to add context to messages in core/message, filling in pronouns (e.g. "him" -> "Jim"), timezones ("at 10" -> "10:00AM PST"), etc. with standardized forms for easy processing by plugins.
 1. Expand Structured Input/NER to find Times, Places, and People in addition to Commands and Objects.
 1. Handle multiple requests in the same message by detecting/splitting messages into multiple independent clauses
+1. Expand the training interface
+1. Admin: Add an optional human-fallback in the case a plugin can't resolve a user request
 
 ### v1.0.0 - Shipping December 1, 2016
 
