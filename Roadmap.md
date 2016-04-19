@@ -9,13 +9,13 @@
 
 **Plugins:**
 
-1. ~~Weather~~
+1. [~~Weather~~](https://www.github.com/itsabot/plugin_weather)
 1. Stocks, price movement updates
 1. Restaurant recommendations
 1. Reminders
 1. Shopping lists
 1. Sports scores, game updates
-1. Driver: email
+1. [~~Driver: email~~](https://github.com/DaleWebb/mailgun)
 1. Driver: voice
 
 **Front-end:**
