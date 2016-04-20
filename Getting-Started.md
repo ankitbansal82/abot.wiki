@@ -319,7 +319,7 @@ $ cat db/migrations/up/*.sql | heroku pg:psql
 $ cat data/cities.csv | heroku pg:psql -c "COPY cities(name, countrycode) FROM stdin DELIMITER ',' CSV;"
 $ heroku config:add ABOT_ENV=production \
 ABOT_URL="https://YOURURL" \
-ABOT_SECRET=$(< /dev/urandom tr -dc _A-Z-a-z-0-9 | head -c${1:-64};echo;)
+ABOT_SECRET=$(LC_CTYPE=C tr -dc _A-Za-z0-9 < /dev/urandom | head -c 64)
 $ git push heroku master
 $ heroku open
 ```
