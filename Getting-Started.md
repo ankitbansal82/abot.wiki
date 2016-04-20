@@ -321,6 +321,7 @@ $ heroku config:add ABOT_ENV=production \
 ABOT_URL="https://YOURURL" \
 ABOT_SECRET=$(LC_CTYPE=C tr -dc _A-Za-z0-9 < /dev/urandom | head -c 64)
 $ git push heroku master
+$ heroku ps:scale web=1
 $ heroku open
 ```
 
