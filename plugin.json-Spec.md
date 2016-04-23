@@ -11,7 +11,7 @@ Plugins must include a plugin.json file that contains the following required and
 
 Plugin names must be unique, and their uniqueness is guaranteed through the itsabot.org index. Plugin names should be short.
 
-Maintainer must include the same email you used to register on itsabot.org in order to publish the plugin.
+Maintainer must include the same email you used to register on itsabot.org in order to publish the plugin. The format must be either `Name <email>` or `email`.
 
 AbotVersions are used to facilitate automatic updates and are required to be automatically updated. Abot-Versions must contain valid version tags from the github.com/itsabot/abot repo. An "x" may be substituted for a minor (non-API breaking) version. This informs Abot whether this plugin may be automatically installed or requires manual effort on the developer's part.
 
