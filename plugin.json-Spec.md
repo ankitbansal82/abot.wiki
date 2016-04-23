@@ -5,7 +5,7 @@ Plugins must include a plugin.json file that contains the following required and
     "Name": "Unique Plugin Name",  **Required**
     "Maintainer": "Your Name <youremail@example.com>",  **Required**
     "AbotVersions": ["0.1.0", "0.2.x"],
-    "Icon": "https://yourdomain/icon/path.{svg,png,jpg}"
+    "Icon": "https://yourdomain.com/icon/path.{svg,png,jpg}"
 }
 ```
 
