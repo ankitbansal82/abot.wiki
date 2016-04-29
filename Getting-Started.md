@@ -142,7 +142,6 @@ Dependencies, so it looks like:
 ```json
 {
     "Dependencies": {
-        "github.com/itsabot/plugin_onboard": "*",
         "github.com/itsabot/plugin_weather": "*"
     }
 }
@@ -152,8 +151,7 @@ Then in your terminal run:
 
 ```bash
 $ abot plugin install
-Fetching 2 plugins...
-Fetching dependencies...
+Fetching 1 plugins...
 Installing plugins...
 Success!
 $ abot server
@@ -182,14 +180,13 @@ $ tail $GOPATH/src/github.com/itsabot/abot/plugins.json
 {
 	...
 	"Dependencies": {
-		"github.com/itsabot/plugin_onboard": "*",
 		"github.com/itsabot/plugin_hello": "*"
 	}
 }
 
 $ abot plugin install
-Fetching 2 plugins...
-Installing plugins...
+Fetching 1 plugin...
+Installing plugin...
 Success!
 ```
 
@@ -381,7 +378,6 @@ before. We'll want to add this line to our `plugins.json`:
 ```json
 {
     "Dependencies": {
-        "github.com/itsabot/plugin_onboard": "*",
         "github.com/itsabot/plugin_weather": "*",
         "github.com/itsabot/twilio": "*"
     }
