@@ -21,7 +21,7 @@
 **Front-end:**
 
 1. [Abot website integration](https://github.com/DaleWebb/abot-widget) (JavaScript plugin to easily enable inline chat with Abot on the web)
-1. [Improve styling of default Abot front-end](https://github.com/itsabot/abot/issues/51)
+1. ~~Improve styling of default Abot front-end~~
 
 **Devops:**
 
