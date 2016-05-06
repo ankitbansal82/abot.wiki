@@ -36,9 +36,7 @@
 
 **Core:**
 
-1. Admin: Training interface
-    * Train Abot on the "Intent" of sentences
-    * Allow triggering of plugins and keyword handlers via Intent
+1. ~~Admin: Training interface~~
 1. ~~Fix Heroku deploys.~~
 1. ~~Enable non-users to message Abot with onboarding only forced after completing a conversation.~~
 1. ~~Add plugin search and installation to Abot itself.~~
