@@ -65,6 +65,7 @@
 1. Expand the training interface
 1. Admin: Add an optional human-fallback in the case a plugin can't resolve a user request
 1. Add a visual install process similar to Wordpress to provision an admin account, walk through Abot
+1. Expand triggers automatically to include similar words that users may use in requesting a plugin (not just synonyms), e.g. {"what"} -> {"what","how","show","tell"}
 
 ### v1.0.0 - Shipping December 1, 2016
 
