@@ -1,8 +1,7 @@
-Abot's training interface offers a powerful way to teach Abots without needing to recompile, even in production. While you should always prefer setting triggers of Commands and Objects for higher accuracy when building your plugins, training can help Abot learn new concepts and grow over time. It's therefore best as a secondary tool when Abot's out-of-the-box support for Commands and Objects falls a little short.
+Abot's training interface offers a powerful way to teach Abots without needing to recompile, even in production. The training interface enables you to define "intents" of sentences. While you should always prefer setting triggers of Commands and Objects for higher accuracy when building your plugins, training can help Abot learn new concepts and grow over time. It's therefore best as a secondary tool when Abot's out-of-the-box support for Commands and Objects falls a little short.
 
 ![Training Interface](http://i.imgur.com/kcXoczl.png)
 
-The training interface enables you to define "intents" of sentences. Abot learns from the sentences upon which it's been trained.
 
 ## Setting Up Training
 
