@@ -54,6 +54,8 @@ Now we'll need to add support to our plugin to listen for these newly trained in
 
 ![Plugin with Intent](http://i.imgur.com/9IKwNmM.png)
 
+That's it! We've just trained Abot about the intent behind multiple sentences and programmed our plugin to listen for those intents.
+
 > **Training Tips and Tricks**
 >
 > * You'll probably need at least 3 similar training sentences for Abot to understand each concept you intend to teach it, but sometimes more, especially if sentences for multiple intents involve similar words/structure.
