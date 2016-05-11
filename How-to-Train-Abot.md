@@ -40,6 +40,14 @@ On the training page, click `+ Train sentence`. That brings up a form like this:
 
 Enter a few sentences and an associated intent to train Abot. You may want to namespace your intent to something only you would use, preventing other plugins from mistakenly using the same intent.
 
+
+> **Training Tips and Tricks**
+>
+> * You'll probably need at least 3 similar training sentences for Abot to understand each concept you intend to teach it, but sometimes more, especially if sentences for multiple intents involve similar words/structure.
+> * Try to train each intent with an equal or close-to-equal number of example sentences. For example, if you have five training sentences for get_weather, you should try to have five sentences for get_raining.
+> * Name your intents something that no other developer would likely use, otherwise two plugins might duplicate the same intent, and Abot won't know where to route the request. Try namespacing them under your initials or company name.
+> * Your training data will not affect any other installed plugins. Each plugin trains its own, independent classifier.
+
 When you've trained several sentences, you'll be looking at something like this:
 
 ![Training Complete](http://i.imgur.com/nCsQXlI.png)
@@ -57,10 +65,3 @@ Now we'll need to add support to our plugin to listen for these newly trained in
 After you modify your plugin, be sure to re-run `abot plugin install` and `abot server`.
 
 That's it! We've just trained Abot about the intent behind multiple sentences and programmed our plugin to listen for those intents.
-
-> **Training Tips and Tricks**
->
-> * You'll probably need at least 3 similar training sentences for Abot to understand each concept you intend to teach it, but sometimes more, especially if sentences for multiple intents involve similar words/structure.
-> * Try to train each intent with an equal or close-to-equal number of example sentences. For example, if you have five training sentences for get_weather, you should try to have five sentences for get_raining.
-> * Name your intents something that no other developer would likely use, otherwise two plugins might duplicate the same intent, and Abot won't know where to route the request. Try namespacing them under your initials or company name.
-> * Your training data will not affect any other installed plugins. Each plugin trains its own, independent classifier.
