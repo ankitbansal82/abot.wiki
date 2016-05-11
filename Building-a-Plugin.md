@@ -18,7 +18,7 @@ conversations easily.
 
 ## Plugin basics
 
-Plugins consist of the following four parts:
+Plugins consist of the following five parts:
 
 1. **Plugin setup:** Allows for communication between the plugin and Abot.
 1. **Vocab handler:** Triggers functions when specific Commands and Objects
@@ -27,6 +27,7 @@ are used, like "checkout" or "see cart"
 items to a cart, collecting credit card details, and purchasing the items
 1. **Plugin events:** Receive notifications from Abot when key events happen,
 useful for analytics and more.
+1. **Training data:** Train your Abot on the "intent" of incoming sentences.
 
 All plugins have a setup section, and most plugins will have both vocab
 handlers and a state machine.
