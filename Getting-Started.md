@@ -305,11 +305,11 @@ $ heroku open
 ```
 
 Be sure to replace YOURURL above with a user-presentable URL. If everything
-booted correctly, you'll see the *"Congratulations, you're running Abot!"*
-screen. If not, you can track down any issues with `heroku logs --tail`.
+booted correctly, you'll see the *"Welcome to Abot!"* screen. If not, you
+can track down any issues with `heroku logs --tail`.
 
-Once you see the *Congratulations* screen, let's try communicating with our
-Abot. Sign up for an account using the web interface, then:
+Once you see the *Welcome* screen, let's try communicating with our Abot.
+Sign up for an account using the web interface, then:
 
 ```bash
 $ abot console https://yourapp.herokuapp.com +yourphone
