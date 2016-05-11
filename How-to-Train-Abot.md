@@ -56,7 +56,7 @@ When you've trained several sentences, you'll be looking at something like this:
 
 ![Testing Training](http://i.imgur.com/ttkiecV.png)
 
-But since we've trained Abot on only one type of intent, it'll classify *everything* as get_weather. It's up to us to teach it additional intents, so that it understands that every sentence it sees doesn't have a "get_weather" intent.
+But since we've trained Abot on only one type of intent, it'll classify *everything* as get_weather. It's up to us to teach it additional intents, so that it understands that every sentence it sees doesn't necessarily have a "get_weather" intent.
 
 Now we'll need to add support to our plugin to listen for these newly trained intents. In your plugin, you can modify any `StructuredInput` trigger to include `Intents: []string{"your_intent"}`. Here you can see I've added intents for `get_weather` and `get_raining` to my keyword handlers.
 
