@@ -119,7 +119,7 @@ look at an example:
 *   Objects: `[me, Indian restaurants nearby]`
 
 **3\. Abot routes the message to the correct plugin:**
-*   Route: `sho_indian`
+*   Route: `show_indian`
 *   Plugin: `restaurant`
 
 **4\. The plugin generates a response:**
