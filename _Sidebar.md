@@ -14,7 +14,7 @@
 * [Getting Started](https://github.com/itsabot/abot/wiki/Getting-Started)
 * [Building a Plugin](https://github.com/itsabot/abot/wiki/Building-a-Plugin)
 * [Adding SMS Messaging](https://github.com/itsabot/abot/wiki/Adding-SMS-Messaging-to-Abot)
-* [How to Train Abot](https://github.com/itsabot/abot/wiki/How-to-Train-Abot)
+* [Training Abot](https://github.com/itsabot/abot/wiki/Training-Abot)
 * [Using the Package Manager](https://github.com/itsabot/abot/wiki/Using-the-Plugin-Manager)
 * [Deploying to Heroku](https://github.com/itsabot/abot/wiki/Getting-Started#deploying-your-abot)
 * [How to Contribute](https://github.com/itsabot/abot/wiki/How-to-Contribute)
