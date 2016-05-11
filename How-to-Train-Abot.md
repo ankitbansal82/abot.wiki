@@ -6,7 +6,7 @@ The training interface enables you to define "intents" of sentences. Abot learns
 
 ## How to Set Up Training
 
-The training interface communicates with an external service defaulting to itsabot.org, but that domain may be changed by setting the ITSABOT_URL environment variable. By offloading training to a separate service, the changes are propagated to every Abot when it boots up. For example, in a clustered deployment of your Abot across multiple machines, each Abot will sync from a central source of truth. In that way, this architecture is similar to Docker with the Docker Hub.
+The training interface communicates with an external service defaulting to itsabot.org, but that domain may be changed by setting the ITSABOT_URL environment variable. By offloading training to a separate service, the changes are propagated to every Abot when it boots up. For example, in a clustered deployment of your Abot across multiple machines, each Abot will sync from a central source of truth. In that way, this architecture is similar to Docker with Docker Hub.
 
 Since itsabot.org hosts your training data, you'll need to first publish your plugin. To do that, run this command:
 
