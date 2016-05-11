@@ -54,6 +54,8 @@ Now we'll need to add support to our plugin to listen for these newly trained in
 
 ![Plugin with Intent](http://i.imgur.com/9IKwNmM.png)
 
+After you modify your plugin, be sure to re-run `abot plugin install` and `abot server`.
+
 That's it! We've just trained Abot about the intent behind multiple sentences and programmed our plugin to listen for those intents.
 
 > **Training Tips and Tricks**
