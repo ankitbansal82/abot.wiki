@@ -44,7 +44,7 @@ When you've trained several sentences, you'll be looking at something like this:
 
 ![Training Complete](http://i.imgur.com/nCsQXlI.png)
 
-**Be sure to restart your Abot** every time you change training data, as Abot loads training data and trains its classifiers on boot. Now when you send Abot a sentence similar to those on which you've trained Abot, like "how's the weather?", Abot correctly classifies the sentence as having the `get_weather` intent. We'll demonstrate this with `ABOT_DEBUG=true`, so we can see the intent that Abot assigns the sentence and how strongly Abot believes it to be "get_weather".
+**Be sure to restart your Abot** whenever you change training data, as Abot loads training data and trains its classifiers on boot. Now when you send Abot a sentence similar to those on which you've trained Abot, like "how's the weather?", Abot correctly classifies the sentence as having the `get_weather` intent. We'll demonstrate this with `ABOT_DEBUG=true`, so we can see the intent that Abot assigns the sentence and how strongly Abot believes it to be "get_weather".
 
 ![Testing Training](http://i.imgur.com/yCZ9tua.png)
 
