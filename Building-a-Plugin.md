@@ -211,8 +211,8 @@ func init() {
 
     plugin.SetStates(p, [][]dt.State{[]dt.State{
 	{
-	    // OnEntry is only run once when the state is first entered. It's
-	    // where you can prompt the user with a question.
+            // OnEntry is only run once when the state is first entered. It's
+            // where you can prompt the user with a question.
             OnEntry: func(in *dt.Msg) (resp string) {
                 return "Which stock would you like to purchase?"
             },
@@ -232,15 +232,15 @@ func init() {
                 }
             },
 
-	    // Complete checks if the state is complete and thus if the state
-	    // machine is able to continue to the next state. If Complete
-	    // returns false, you have the option of returning a user-facing
-	    // string that informs the user what went wrong or what additional
-	    // information or clarification the OnInput function needs. If you
-	    // Complete returns false with an empty reason for failure string,
-	    // Abot will reply to the user with confusion, like "I'm not sure
-	    // what you mean."
-	    Complete: func(in *dt.Msg) (complete bool, reasonForFailure string) {
+            // Complete checks if the state is complete and thus if the state
+            // machine is able to continue to the next state. If Complete
+            // returns false, you have the option of returning a user-facing
+            // string that informs the user what went wrong or what additional
+            // information or clarification the OnInput function needs. If you
+            // Complete returns false with an empty reason for failure string,
+            // Abot will reply to the user with confusion, like "I'm not sure
+            // what you mean."
+            Complete: func(in *dt.Msg) (complete bool, reasonForFailure string) {
                 if (sm.HasMemory(in, "stock_selection")) {
                     return true, ""
                 }
