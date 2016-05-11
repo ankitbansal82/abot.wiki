@@ -27,7 +27,7 @@ are used, like "checkout" or "see cart"
 items to a cart, collecting credit card details, and purchasing the items
 1. **Plugin events:** Receive notifications from Abot when key events happen,
 useful for analytics and more.
-1. **Training data:** Train your Abot on the "intent" of incoming sentences.
+1. **Training:** Train your Abot on the "intent" of incoming sentences.
 
 All plugins have a setup section, and most plugins will have both vocab
 handlers and a state machine.
