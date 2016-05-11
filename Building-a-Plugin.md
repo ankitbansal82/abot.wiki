@@ -502,15 +502,14 @@ Then we'll modify our keyword handler to support a checkout trigger.
 ```go
 plugin.SetKeywords(p,
     dt.KeywordHandler{
-	Fn: kwCheckout,
-	Trigger: &nlp.StructuredInput{
-	    // Here we duplicate many of the Commands as Objects. Abot
-	    // frequently categorizes words as belonging to both categories,
-	    // and this duplication allows us to listen for individual words,
-	    // rather than requiring separate Command+Object matches.
-            Commands: []string{"checkout", "check out", "done", "ready",
-		"ship"},
-	    Objects: []string{"checkout", "done", "ready", "ship"},
+        Fn: kwCheckout,
+        Trigger: &nlp.StructuredInput{
+            // Here we duplicate many of the Commands as Objects. Abot
+            // frequently categorizes words as belonging to both categories,
+            // and this duplication allows us to listen for individual words,
+            // rather than requiring separate Command+Object matches.
+            Commands: []string{"checkout", "check out", "done", "ready", "ship"},
+            Objects: []string{"checkout", "done", "ready", "ship"},
         },
     },
 )
@@ -520,7 +519,7 @@ Then we'll enable our user to jump to the labeled state as follows:
 
 ```go
 func kwCheckout(in *dt.Msg) string {
-	return p.SM.SetState(in, "checkout")
+        return p.SM.SetState(in, "checkout")
 }
 ```
 
@@ -534,8 +533,8 @@ memories before the user leaves like so:
 
 ```go
 p.SM.SetOnReset(func(in *dt.Msg) {
-	p.DeleteMemory(in, "selectedCar")
-	p.DeleteMemory(in, "purchaseComplete")
+        p.DeleteMemory(in, "selectedCar")
+        p.DeleteMemory(in, "purchaseComplete")
 })
 ```
 
@@ -545,8 +544,8 @@ p.SM.SetOnReset(func(in *dt.Msg) {
 Using a state machine with a keyword handler is simple. Simply define both.
 Abot will attempt your keyword handlers first. If none return a string with
 length > 0, Abot will try your state machine. In practice this is a natural
-feeling behavior which allows for user commands like "check out" to occur
-before hitting your state machine.
+feeling behavior which allows for user commands with keywords like "check out"
+to be handled before hitting your state machine.
 
 
 ## Plugin Events
