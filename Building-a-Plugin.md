@@ -600,8 +600,8 @@ You can find a full guide on how to train plugins on intent
 Plugins must have unique names which are enforced by itsabot.org. Names and
 other plugin customizations are defined in the [plugin.json
 spec](https://github.com/itsabot/abot/wiki/plugin.json-Spec). At minimum,
-plugin.json is required to have a unique `Name` and a `Maintainer` column
-containing a user's email.
+plugin.json is required to have a unique `Name` as well as a `Maintainer`
+key containing a user's email.
 
 
 ### Handling errors
