@@ -62,10 +62,10 @@ func init() {
     // difference between "ETF" and "etf".
     plugin.SetKeywords(p,
         dt.KeywordHandler{
-	    Fn: getTemp,
-	    Trigger: &nlp.StructuredInput{
-	        Commands: []string{"what", "show", "how"},
-	        Objects: []string{"weather", "outside", "temperature"},
+            Fn: getTemp,
+            Trigger: &nlp.StructuredInput{
+                Commands: []string{"what", "show", "how"},
+                Objects: []string{"weather", "outside", "temperature"},
             },
         },
     )
