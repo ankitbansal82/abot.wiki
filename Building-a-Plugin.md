@@ -121,20 +121,20 @@ func init() {
 
     // Add keyword handlers to the plugin
     plugin.SetKeywords(p,
-	dt.KeywordHandler{
-	    Fn: findStocks,
-	    Trigger: &nlp.StructuredInput{
-	        Commands: []string{"find"},
-		Objects: []string{"stocks", "etf"},
-	    },
+        dt.KeywordHandler{
+            Fn: findStocks,
+            Trigger: &nlp.StructuredInput{
+                Commands: []string{"find"},
+                Objects: []string{"stocks", "etf"},
+            },
         },
-	dt.KeywordHandler{
+        dt.KeywordHandler{
             Fn: showPortfolio,
             Trigger: &nlp.StructuredInput{
                 Commands: []string{"show"},
                 Objects: []string{"stocks", "portfolio"},
             },
-	},
+        },
     )
     ...
 }
