@@ -4,7 +4,7 @@ Abot's training interface offers a powerful way to teach Abots without needing t
 
 The training interface enables you to define "intents" of sentences. Abot learns from the sentences upon which it's been trained.
 
-## How to Set Up Training
+## Setting Up Training
 
 The training interface communicates with an external service defaulting to itsabot.org, but that domain may be changed by setting the ITSABOT_URL environment variable. By offloading training to a separate service, the changes are propagated to every Abot when it boots up. For example, in a clustered deployment of your Abot across multiple machines, each Abot will sync from a central source of truth. In that way, this architecture is similar to Docker with Docker Hub.
 
@@ -32,7 +32,7 @@ Then if you return to the training interface, you'll be able to add new sentence
 
 This approach allows you to issue revocable training access for your plugins to multiple Abots. Anyone with admin access to those Abots will be able to train your plugin, so take care to keep auth tokens safe. It's best to create one auth token per Abot, so you can revoke each Abot individually at a later time.
 
-## How to Train Abot
+## Training Abot
 
 On the training page, click `+ Train sentence`. That brings up a form like this:
 
