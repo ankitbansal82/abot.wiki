@@ -541,11 +541,11 @@ p.SM.SetOnReset(func(in *dt.Msg) {
 
 ### Combining state machines with keyword handlers
 
-Using a state machine with a keyword handler is simple. Simply define both.
-Abot will attempt your keyword handlers first. If none return a string with
-length > 0, Abot will try your state machine. In practice this is a natural
-feeling behavior which allows for user commands with keywords like "check out"
-to be handled before hitting your state machine.
+Using a state machine with a keyword handler is easy. Simply define both
+before registering your plugin. Abot will attempt your keyword handlers first.
+If none return a string with length > 0, Abot will try your state machine. In
+practice this is a natural feeling behavior which allows for user commands with
+keywords like "check out" to be handled before hitting your state machine.
 
 
 ## Plugin Events
