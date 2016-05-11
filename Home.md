@@ -13,6 +13,7 @@ Learn where we stand and where we're heading on Abot's [Roadmap](https://github.
 * [Getting Started](https://github.com/itsabot/abot/wiki/Getting-Started)
 * [Building a Plugin](https://github.com/itsabot/abot/wiki/Building-a-Plugin)
 * [Adding SMS Messaging](https://github.com/itsabot/abot/wiki/Adding-SMS-Messaging-to-Abot)
+* [How to Train Abot](https://github.com/itsabot/abot/wiki/How-to-Train-Abot)
 * [Using the Plugin Manager](https://github.com/itsabot/abot/wiki/Using-the-Plugin-Manager)
 * [Deploying to Heroku](https://github.com/itsabot/abot/wiki/Getting-Started#deploying-your-abot)
 * [How to Contribute](https://github.com/itsabot/abot/wiki/How-to-Contribute)
