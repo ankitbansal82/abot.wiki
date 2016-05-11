@@ -65,7 +65,7 @@ func init() {
 	    Fn: getTemp,
 	    Trigger: &nlp.StructuredInput{
 	        Commands: []string{"what", "show", "how"},
-		Objects: []string{"weather", "outside", "temperature"},
+	        Objects: []string{"weather", "outside", "temperature"},
 	    },
         },
     )
