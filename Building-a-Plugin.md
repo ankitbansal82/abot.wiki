@@ -61,12 +61,12 @@ func init() {
     // and "stocks"). Everything will be lowercased as well, so there's no
     // difference between "ETF" and "etf".
     plugin.SetKeywords(p,
-	dt.KeywordHandler{
+        dt.KeywordHandler{
 	    Fn: getTemp,
 	    Trigger: &nlp.StructuredInput{
 	        Commands: []string{"what", "show", "how"},
 	        Objects: []string{"weather", "outside", "temperature"},
-	    },
+            },
         },
     )
 
