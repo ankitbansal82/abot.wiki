@@ -14,10 +14,9 @@ plugin we found on [itsabot.org/plugins](https://www.itsabot.org/plugins):
 
 ```json
 {
-	"Dependencies": {
-		"github.com/itsabot/plugin_onboard": "*",
-		"github.com/itsabot/plugin_weather": "*"
-	}
+    "Dependencies": {
+        "github.com/itsabot/plugin_weather": "*"
+    }
 }
 ```
 
@@ -25,14 +24,15 @@ Then run the following in the terminal:
 
 ```bash
 $ abot plugin install
-Fetching 2 plugins...
-Installing plugins...
+Fetching 1 plugin...
+Installing plugin...
 Success!
 ```
 
-This will delete your `/plugins` directory and rebuild it, fetching each plugin
-and installing them into your Abot. Now let's try testing out our change. With
-`abot server` running in one terminal, try the following:
+You can also run a shorter version: `abot p install`.
+
+Now let's try testing out our change. With `abot server` running in one
+terminal, try the following:
 
 ```
 $ abot console +YOURPHONE
