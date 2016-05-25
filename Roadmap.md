@@ -67,6 +67,8 @@
 1. Add a visual install process similar to Wordpress to provision an admin account, walk through Abot
 1. Expand triggers automatically to include similar words that users may use in requesting a plugin (not just synonyms), e.g. {"what"} -> {"what","how","show","tell"}
 1. Expand confused responses based on the type of statement. Was it a question? "I'm not sure I understand what you're asking." Was it a statement? "I don't understand that."
+1. Add in-place signed updates of the binary.
+1. Improve tooling for plugin developers: generation/scaffolding, testing tools, feedback on plugin publishing if there's an error, and automatic alerts when breaking API changes occur included steps needed to fix those issues.
 
 ### v1.0.0 - Shipping December 1, 2016
 
