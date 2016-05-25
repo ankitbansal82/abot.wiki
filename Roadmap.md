@@ -69,6 +69,7 @@
 1. Expand confused responses based on the type of statement. Was it a question? "I'm not sure I understand what you're asking." Was it a statement? "I don't understand that."
 1. Add in-place signed updates of the binary.
 1. Improve tooling for plugin developers: generation/scaffolding, testing tools, feedback on plugin publishing if there's an error, and automatic alerts when breaking API changes occur included steps needed to fix those issues.
+1. Implement tests throughout, including fuzz testing on core.
 
 ### v1.0.0 - Shipping December 1, 2016
 
