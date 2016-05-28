@@ -11,12 +11,12 @@
 
 1. Stocks, price movement updates
 1. Restaurant recommendations
-1. Reminders
 1. Shopping lists
 1. Sports scores, game updates
 1. Driver: voice
 1. [~~Driver: email~~](https://github.com/DaleWebb/mailgun)
 1. [~~Weather~~](https://www.github.com/itsabot/plugin_weather)
+1. [~~Reminders~~](https://www.github.com/itsabot/plugin_reminders)
 
 **Front-end:**
 
