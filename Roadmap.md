@@ -55,21 +55,19 @@
 ### v0.3.0 - Shipping August 1, 2016
 
 1. Explore ways to make plugin development possible without editing code directly (visual editor, flow charts)
-1. Design and implement a user-preferences system enabling permanent global memory and learning over time across plugins
-1. Cryptographically sign and verify plugins are from their original author (similar to Google Play Store).
 1. Allow for Amazon Alexa-style trigger definitions (simply write out types of phrases that should act as triggers and have Abot break them down into Command/Object combinations)
 1. Improve NER using a combination of hashmaps and n-gram Bayesian Classifiers with shared globally available models (or another approach). This should reduce false positives dramatically with a negligible increase in false negatives.
 1. Evaluate ways to add context to messages in core/message, filling in pronouns (e.g. "him" -> "Jim"), timezones ("at 10" -> "10:00AM PST"), etc. with standardized forms for easy processing by plugins.
 1. Expand Structured Input/NER to find Times, Places, and People in addition to Commands and Objects.
 1. Handle multiple requests in the same message by detecting/splitting messages into multiple independent clauses
 1. Expand the training interface
-1. Admin: Add an optional human-fallback in the case a plugin can't resolve a user request
 1. Add a visual install process similar to Wordpress to provision an admin account, walk through Abot
-1. Expand triggers automatically to include similar words that users may use in requesting a plugin (not just synonyms), e.g. {"what"} -> {"what","how","show","tell"}
 1. Expand confused responses based on the type of statement. Was it a question? "I'm not sure I understand what you're asking." Was it a statement? "I don't understand that."
 1. Add in-place signed updates of the binary.
 1. Improve tooling for plugin developers: generation/scaffolding, testing tools, feedback on plugin publishing if there's an error, and automatic alerts when breaking API changes occur included steps needed to fix those issues.
 1. Implement tests throughout, including fuzz testing on core.
+1. ~~Admin: Add an optional human-fallback in the case a plugin can't resolve a user request~~
+1. ~~Design and implement a user-preferences system enabling permanent global memory and learning over time across plugins~~
 
 ### v1.0.0 - Shipping December 1, 2016
 
