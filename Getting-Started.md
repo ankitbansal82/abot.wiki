@@ -297,7 +297,8 @@ $ cat data/cities.csv | heroku pg:psql -c "COPY cities(name, countrycode) FROM s
 $ heroku config:add ABOT_ENV=production \
 ABOT_URL="https://YOURURL" \
 ABOT_SECRET=$(LC_CTYPE=C tr -dc _A-Za-z0-9 < /dev/urandom | head -c 64) \
-ABOT_DATABASE_URL=$(heroku config:get DATABASE_URL)
+ABOT_DATABASE_URL=$(heroku config:get DATABASE_URL) \
+ABOT_PATH="/app"
 $ git push heroku master
 $ heroku ps:scale web=1
 $ heroku open
